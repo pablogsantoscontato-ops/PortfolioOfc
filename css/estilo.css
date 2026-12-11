@@ -272,13 +272,14 @@ a:hover>.seta,a:hover .seta{transform:translate(3px,-3px);color:var(--acento)}
 .barra-meta::after{content:"C1";position:absolute;top:-16px;left:-6px;font:500 10px/1 var(--f-mono);color:var(--texto-3)}
 
 /* ===== projeto ===== */
-.projeto{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden}
-.projeto-visual{position:relative;min-height:340px;background:
+.projetos-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.projeto{display:flex;flex-direction:column;overflow:hidden}
+.projeto-visual{position:relative;min-height:200px;background:
   radial-gradient(60% 70% at 50% 40%,rgba(56,182,255,.08),transparent 70%),
   repeating-linear-gradient(0deg,transparent 0 31px,rgba(170,205,255,.04) 31px 32px),
   repeating-linear-gradient(90deg,transparent 0 31px,rgba(170,205,255,.04) 31px 32px);
-  border-right:1px solid var(--borda);display:grid;place-items:center;padding:28px}
-.topologia{width:100%;max-width:440px;height:auto;transition:transform .8s var(--ease)}
+  border-bottom:1px solid var(--borda);display:grid;place-items:center;padding:20px}
+.topologia{width:100%;max-width:300px;height:auto;transition:transform .8s var(--ease)}
 .projeto:hover .topologia{transform:scale(1.04)}
 .topologia .lig path{fill:none;stroke:rgba(56,182,255,.35);stroke-width:1.2;stroke-dasharray:4 4;animation:fluxo 1.6s linear infinite}
 @keyframes fluxo{to{stroke-dashoffset:-16}}
@@ -286,11 +287,11 @@ a:hover>.seta,a:hover .seta{transform:translate(3px,-3px);color:var(--acento)}
 .projeto:hover .topologia .nos rect{fill:rgba(56,182,255,.15)}
 .topologia .pacotes circle{fill:var(--pacote);filter:drop-shadow(0 0 4px var(--acento))}
 .topologia .rot text{font-size:10px;fill:var(--texto-3);letter-spacing:.08em}
-.projeto-info{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start}
+.projeto-info{padding:24px 24px 26px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .projeto-tipo{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
-.projeto-info h3{margin:14px 0 14px;font:700 clamp(28px,3.4vw,44px)/1.02 var(--f-titulo);letter-spacing:-.04em}
-.projeto-info p{margin:0 0 24px;color:var(--texto-2)}
-.projeto:hover .projeto:hover .em-breve{margin:22px 0 0;font-size:12px;color:var(--texto-3);letter-spacing:.04em}
+.projeto-info h3{margin:12px 0 10px;font:600 22px/1.2 var(--f-titulo);letter-spacing:-.02em}
+.projeto-info p{margin:0 0 20px;color:var(--texto-2);font-size:15px}
+.em-breve{margin:22px 0 0;font-size:12px;color:var(--texto-3);letter-spacing:.04em}
 .em-breve::before{content:"› ";color:var(--acento)}
 
 /* ===== contato ===== */
@@ -337,8 +338,6 @@ a:hover>.seta,a:hover .seta{transform:translate(3px,-3px);color:var(--acento)}
 @media (max-width:1024px){
   .sobre-grade,.formacao-grade,.contato-grade{grid-template-columns:minmax(0,1fr)}
   .rumo ol{grid-template-columns:repeat(2,1fr);row-gap:24px}
-  .projeto{grid-template-columns:minmax(0,1fr)}
-  .projeto-visual{border-right:0;border-bottom:1px solid var(--borda);min-height:260px}
   .contato-grade{align-items:start}
   .hero{align-items:flex-end;padding-bottom:90px}
   .rolar{display:none}
@@ -388,8 +387,8 @@ a:hover>.seta,a:hover .seta{transform:translate(3px,-3px);color:var(--acento)}
 .secao-num::before{content:"[ "}
 .secao-num::after{content:" ]"}
 .secao-num{border:0;padding:0;color:var(--acento)}
-.projeto-info .tags{margin-bottom:32px}
-.projeto-btn{margin-top:auto;height:48px}
+.projeto-info .tags{margin-bottom:24px}
+.projeto-btn{margin-top:auto;height:44px}
 .projeto-btn:hover svg{transform:translate(3px,-3px)}
 .projeto{cursor:default}
 .cert:hover{transform:none}
@@ -405,7 +404,6 @@ a,button{-webkit-tap-highlight-color:rgba(56,182,255,.18);touch-action:manipulat
 .canal:active{transform:scale(.985)}
 @media (max-width:640px){
   .projeto-btn{width:100%;justify-content:center}
-  .projeto-info .tags{margin-bottom:26px}
 }
 .rodape-ia{flex-basis:100%;margin:6px 0 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:var(--texto-2)}
 @media (max-width:1024px){.grao{display:none}}
