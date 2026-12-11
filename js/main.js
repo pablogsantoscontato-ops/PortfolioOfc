@@ -7,6 +7,7 @@
   var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mouseFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  var T = function (k, padrao) { return (window.I18N && window.I18N.t(k)) || padrao; };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   // entrada do hero
@@ -26,7 +27,7 @@
   var gaveta = $('#gaveta');
   function abrirMenu(abrir) {
     hamb.setAttribute('aria-expanded', abrir ? 'true' : 'false');
-    hamb.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+    hamb.setAttribute('aria-label', abrir ? T('fecharMenu', 'Fechar menu') : T('abrirMenu', 'Abrir menu'));
     corpo.classList.toggle('trava', abrir);
     if (abrir) {
       gaveta.hidden = false;
@@ -47,11 +48,14 @@
   var linksMenu = $$('.menu a');
   var marcas = $$('.trilho li');
   var rotulo = $('#trilho-rotulo');
-  marcas.forEach(function (m) {
-    var sec = document.getElementById(m.getAttribute('data-alvo'));
-    var link = m.querySelector('a');
-    if (sec && link) { link.setAttribute('data-nome', sec.getAttribute('data-nome')); link.setAttribute('aria-label', 'Ir para ' + sec.getAttribute('data-nome')); }
-  });
+  function nomesTrilho() {
+    marcas.forEach(function (m) {
+      var sec = document.getElementById(m.getAttribute('data-alvo'));
+      var link = m.querySelector('a');
+      if (sec && link) { link.setAttribute('data-nome', sec.getAttribute('data-nome')); link.setAttribute('aria-label', T('irPara', 'Ir para ') + sec.getAttribute('data-nome')); }
+    });
+  }
+  nomesTrilho();
   // no celular/tablet não há hover: ao tocar num traço, mostra o nome da seção
   var avisoTrilho = $('#trilho-aviso'), tTrilho;
   marcas.forEach(function (m) {
@@ -93,6 +97,13 @@
   }, { passive: true });
   marcarSecao();
 
+  // troca de idioma: atualiza nomes das seções, rótulo lateral e menu
+  document.addEventListener('idioma', function () {
+    nomesTrilho();
+    if (rotulo && ultimaSecao) rotulo.textContent = ultimaSecao.getAttribute('data-nome');
+    hamb.setAttribute('aria-label', hamb.getAttribute('aria-expanded') === 'true' ? T('fecharMenu', 'Fechar menu') : T('abrirMenu', 'Abrir menu'));
+  });
+
   /* ---------- revelar ao rolar ---------- */
   var revelas = $$('.revela');
   if ('IntersectionObserver' in window && !reduzido) {
@@ -115,11 +126,18 @@
 
   /* ---------- texto digitando ---------- */
   var alvo = $('#digita');
-  var frases = ['Blue Team em formação', 'Estudante de TI', 'Aprendendo Redes e Cibersegurança', 'Rumo a Analista SOC', 'Sempre aprendendo'];
+  var PADRAO = ['Blue Team em formação', 'Estudante de TI', 'Aprendendo Redes e Cibersegurança', 'Rumo a Analista SOC', 'Sempre aprendendo'];
+  var frases = T('frases', PADRAO);
+  if (alvo) alvo.textContent = frases[0];
+  document.addEventListener('idioma', function () {
+    frases = T('frases', PADRAO);
+    if (alvo) { fi = 0; ci = frases[0].length; apagando = true; alvo.textContent = frases[0]; }
+  });
+  var fi = 0, ci = 0, apagando = true;
   if (alvo && !reduzido) {
-    var fi = 0, ci = frases[0].length, apagando = true;
+    ci = frases[0].length;
     var passo = function () {
-      var f = frases[fi];
+      var f = frases[fi] || frases[0];
       if (apagando) {
         ci--;
         alvo.textContent = f.slice(0, ci);
@@ -148,7 +166,7 @@
   $$('[data-copiar]').forEach(function (b) {
     b.addEventListener('click', function () {
       var txt = b.getAttribute('data-copiar');
-      var ok = function () { mostrarAviso('E-mail copiado'); };
+      var ok = function () { mostrarAviso(T('copiado', 'E-mail copiado')); };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(txt).then(ok, function () { copiaAntiga(txt) && ok(); });
       } else if (copiaAntiga(txt)) ok();
@@ -192,8 +210,10 @@
   $$('[data-scramble]').forEach(function (a) {
     var original = a.textContent;
     var rodando = null;
+    document.addEventListener('idioma', function () { if (rodando) { cancelAnimationFrame(rodando); rodando = null; } original = a.textContent; });
     a.addEventListener('mouseenter', function () {
       if (rodando) cancelAnimationFrame(rodando);
+      else original = a.textContent;
       var inicio = performance.now();
       var dur = 420;
       (function quadro(agora) {

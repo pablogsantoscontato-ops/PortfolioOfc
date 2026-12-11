@@ -3,43 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pablo Gonçalves Santos — Redes & Cibersegurança</title>
+<title>Pablo Gonçalves Santos | Redes e Cibersegurança</title>
 <meta name="description" content="Portfólio de Pablo Gonçalves Santos, estudante de Sistemas de Informação com foco em Redes de Computadores e Cibersegurança (Blue Team / SOC).">
 <meta name="theme-color" content="#05080d">
-<meta property="og:title" content="Pablo Gonçalves Santos — Redes & Cibersegurança">
+<meta property="og:title" content="Pablo Gonçalves Santos | Redes e Cibersegurança">
 <meta property="og:description" content="Estudante de Sistemas de Informação com foco em Segurança Defensiva (Blue Team) e operações de SOC.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080d'/%3E%3Cpath d='M18 46V18h14a9 9 0 0 1 0 18H24' fill='none' stroke='%2338b6ff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='38' y='42' width='10' height='4' fill='%2338b6ff'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilo.css?v=5">
+<link rel="stylesheet" href="css/estilo.css?v=6">
 </head>
 <body>
 
-<a class="pular" href="#sobre">Pular para o conteúdo</a>
+<a class="pular" href="#sobre" data-t="pular">Pular para o conteúdo</a>
 <div class="grao" aria-hidden="true"></div>
 
 <!-- ===== TOPO ===== -->
 <header class="topo" id="topo">
   <a class="marca" href="#inicio" aria-label="Início">PABLO<span class="sub">_</span></a>
   <nav class="menu" aria-label="Seções">
-    <a href="#sobre" data-scramble>Sobre</a>
-    <a href="#foco" data-scramble>Foco</a>
-    <a href="#formacao" data-scramble>Formação</a>
-    <a href="#projeto" data-scramble>Projeto</a>
+    <a href="#sobre" data-scramble data-t="nav.sobre">Sobre</a>
+    <a href="#foco" data-scramble data-t="nav.foco">Foco</a>
+    <a href="#formacao" data-scramble data-t="nav.formacao">Formação</a>
+    <a href="#projeto" data-scramble data-t="nav.projeto">Projeto</a>
   </nav>
-  <a class="btn btn-acento topo-cta magnetico" href="#contato"><span>Contato</span></a>
+  <div class="lingua" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="pt" aria-label="Português">PT</button><button type="button" data-lang="en" aria-label="English">EN</button>
+  </div>
+  <a class="btn btn-acento topo-cta magnetico" href="#contato"><span data-t="nav.contato">Contato</span></a>
   <button class="hamb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><i></i><i></i></button>
 </header>
 
 <div class="gaveta" id="gaveta" hidden style="display:none">
   <nav aria-label="Menu">
-    <a href="#inicio"><small>00</small>Início</a>
-    <a href="#sobre"><small>01</small>Sobre</a>
-    <a href="#foco"><small>02</small>Foco</a>
-    <a href="#formacao"><small>03</small>Formação</a>
-    <a href="#projeto"><small>04</small>Projeto</a>
-    <a href="#contato"><small>05</small>Contato</a>
+    <a href="#inicio"><small>00</small><span data-t="nav.inicio">Início</span></a>
+    <a href="#sobre"><small>01</small><span data-t="nav.sobre">Sobre</span></a>
+    <a href="#foco"><small>02</small><span data-t="nav.foco">Foco</span></a>
+    <a href="#formacao"><small>03</small><span data-t="nav.formacao">Formação</span></a>
+    <a href="#projeto"><small>04</small><span data-t="nav.projeto">Projeto</span></a>
+    <a href="#contato"><small>05</small><span data-t="nav.contato">Contato</span></a>
   </nav>
   <p class="gaveta-rodape">Blue Team · SOC</p>
 </div>
@@ -48,8 +51,8 @@
 <aside class="trilho" aria-label="Navegação lateral">
   <span class="trilho-rotulo" id="trilho-rotulo">Início</span>
   <ol>
-    <li data-alvo="inicio"><a href="#inicio" aria-label="Ir para inicio"></a></li><li data-alvo="sobre"><a href="#sobre" aria-label="Ir para sobre"></a></li><li data-alvo="foco"><a href="#foco" aria-label="Ir para foco"></a></li>
-    <li data-alvo="formacao"><a href="#formacao" aria-label="Ir para formacao"></a></li><li data-alvo="projeto"><a href="#projeto" aria-label="Ir para projeto"></a></li><li data-alvo="contato"><a href="#contato" aria-label="Ir para contato"></a></li>
+    <li data-alvo="inicio"><a href="#inicio" ></a></li><li data-alvo="sobre"><a href="#sobre" ></a></li><li data-alvo="foco"><a href="#foco" ></a></li>
+    <li data-alvo="formacao"><a href="#formacao" ></a></li><li data-alvo="projeto"><a href="#projeto" ></a></li><li data-alvo="contato"><a href="#contato" ></a></li>
   </ol>
 </aside>
 <div class="trilho-aviso" id="trilho-aviso" aria-hidden="true"></div>
@@ -57,153 +60,159 @@
 <main>
 
 <!-- ===== 00 INÍCIO ===== -->
-<section class="hero" id="inicio" data-nome="Início">
+<section class="hero" id="inicio" data-nome="Início" data-t-nome="nav.inicio">
   <canvas class="hero-cena" id="cena" aria-hidden="true"></canvas>
   <div class="hero-vinheta" aria-hidden="true"></div>
 
   <div class="hero-conteudo">
-    <p class="status"><span class="ponto"></span>Aberto a oportunidades de estágio</p>
+    <p class="status"><span class="ponto"></span><span data-t="h.status">Aberto a oportunidades de estágio</span></p>
     <h1 class="hero-titulo">
       <span class="linha"><span>Pablo Gonçalves</span></span>
       <span class="linha"><span>Santos<em>.</em></span></span>
     </h1>
     <p class="hero-digita mono" aria-live="polite"><span class="prompt">&gt;</span> <span id="digita">Blue Team em formação</span><span class="caret">_</span></p>
-    <p class="hero-texto">Estudante de <strong>Sistemas de Informação</strong> construindo uma base sólida em Redes, Linux e Cibersegurança — com foco em <strong>Segurança Defensiva</strong> e operações de SOC.</p>
+    <p class="hero-texto" data-t="h.texto">Estudante de <strong>Sistemas de Informação</strong> construindo uma base sólida em Redes, Linux e Cibersegurança, com foco em <strong>Segurança Defensiva</strong> e operações de SOC.</p>
     <div class="hero-acoes">
-      <a class="btn btn-acento magnetico" href="#projeto"><span>Ver projetos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-linha magnetico" href="#contato"><span>Falar comigo</span></a>
+      <a class="btn btn-acento magnetico" href="#projeto"><span data-t="h.ver">Ver projetos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-linha magnetico" href="#contato"><span data-t="h.falar">Falar comigo</span></a>
     </div>
   </div>
 
   <div class="hero-meta mono" aria-hidden="true">
-    <span><i class="ok">[ OK ]</i> Firewall ativo</span>
-    <span><i class="ok">[ OK ]</i> Tráfego monitorado</span>
-    <span><i class="vig">[ ●● ]</i> Blue Team em formação</span>
+    <span><i class="ok">[ OK ]</i> <span data-t="h.m1">Firewall ativo</span></span>
+    <span><i class="ok">[ OK ]</i> <span data-t="h.m2">Tráfego monitorado</span></span>
+    <span><i class="vig">[ ●● ]</i> <span data-t="h.m3">Blue Team em formação</span></span>
   </div>
-  <a class="rolar mono" href="#sobre" aria-label="Rolar para Sobre"><span>Rolar</span><i></i></a>
+  <a class="rolar mono" href="#sobre"><span data-t="h.rolar">Rolar</span><i></i></a>
 </section>
 
 <!-- ===== 01 SOBRE ===== -->
-<section class="secao" id="sobre" data-nome="Sobre">
+<section class="secao" id="sobre" data-nome="Sobre" data-t-nome="nav.sobre">
   <header class="secao-cab revela">
     <span class="secao-num mono">01</span>
-    <h2>Sobre mim</h2>
+    <h2 data-t="s.tit">Sobre mim</h2>
     <span class="secao-linha"></span>
   </header>
 
   <div class="sobre-grade">
     <div class="sobre-texto revela">
-      <p class="destaque">Gosto de entender <span class="acento">como as redes funcionam por dentro</span> — e de como protegê-las.</p>
-      <p>Sou estudante de Bacharelado em Sistemas de Informação no SENAC, com formação técnica em TI. Hoje estou construindo minha base em Redes de Computadores e Cibersegurança, com o objetivo de atuar em <strong>Segurança Defensiva (Blue Team)</strong> como Analista de Cibersegurança SOC.</p>
-      <p>Aprendo melhor na prática: laboratórios, simulações e plataformas como TryHackMe. Acredito que uma base forte de fundamentos é tão importante quanto a prática — e que pequenas evoluções diárias geram grandes resultados.</p>
-      <blockquote class="citacao">“Consistência é melhor do que perfeição.”</blockquote>
+      <p class="destaque" data-t="s.dest">Gosto de entender <span class="acento">como as redes funcionam por dentro</span> e de como protegê-las.</p>
+      <p data-t="s.p1">Sou estudante de Bacharelado em Sistemas de Informação no Senac Nações Unidas, com formação técnica em TI. Hoje estou construindo minha base em Redes de Computadores e Cibersegurança, com o objetivo de atuar em <strong>Segurança Defensiva (Blue Team)</strong> como Analista de Cibersegurança SOC.</p>
+      <p data-t="s.p2">Aprendo melhor na prática: laboratórios, simulações e plataformas como TryHackMe. Acredito que uma base forte de fundamentos é tão importante quanto a prática, e que pequenas evoluções diárias geram grandes resultados.</p>
+      <p data-t="s.p3">Estudo inglês todos os dias, com o curso da Fluency Academy e estudo independente, rumo ao nível C1.</p>
+      <blockquote class="citacao" data-t="s.cit">“Consistência é melhor do que perfeição.”</blockquote>
     </div>
 
-    <ul class="numeros revela" aria-label="Destaques">
-      <li class="cartao"><b data-conta="2025">2025</b><span>Técnico em TI concluído</span></li>
-      <li class="cartao"><b>3</b><span>Certificados Cisco</span></li>
-      <li class="cartao"><b>SOC</b><span>Carreira-alvo · Blue Team</span></li>
-      <li class="cartao"><b>Diário</b><span>Estudo de inglês rumo ao C1</span></li>
+    <ul class="numeros revela">
+      <li class="cartao"><b data-conta="2025">2025</b><span data-t="s.n1">Técnico em TI concluído</span></li>
+      <li class="cartao"><b>3</b><span data-t="s.n2">Certificados Cisco</span></li>
+      <li class="cartao"><b>SOC</b><span data-t="s.n3">Carreira-alvo · Blue Team</span></li>
+      <li class="cartao"><b data-t="s.n4b">Diário</b><span data-t="s.n4">Estudo de inglês rumo ao C1</span></li>
     </ul>
   </div>
 
   <div class="rumo revela">
-    <p class="mono rumo-tit">// próximos passos</p>
+    <p class="mono rumo-tit" data-t="s.rumo">// próximos passos</p>
     <ol>
-      <li><span class="mono">01</span>Primeiro estágio em TI — Suporte, Infraestrutura, Redes ou Segurança</li>
-      <li><span class="mono">02</span>Experiência prática com laboratórios e TryHackMe</li>
-      <li><span class="mono">03</span>Certificações que realmente abram portas no mercado</li>
-      <li><span class="mono">04</span>Atuar como Analista SOC, monitorando e respondendo a incidentes</li>
+      <li><span class="mono">01</span><span data-t="s.r1">Primeiro estágio em TI: Suporte, Infraestrutura, Redes ou Segurança</span></li>
+      <li><span class="mono">02</span><span data-t="s.r2">Experiência prática com laboratórios e TryHackMe</span></li>
+      <li><span class="mono">03</span><span data-t="s.r3">Certificações que realmente abram portas no mercado</span></li>
+      <li><span class="mono">04</span><span data-t="s.r4">Atuar como Analista SOC, monitorando e respondendo a incidentes</span></li>
     </ol>
   </div>
 </section>
 
 <!-- ===== 02 FOCO ===== -->
-<section class="secao" id="foco" data-nome="Foco">
+<section class="secao" id="foco" data-nome="Foco" data-t-nome="nav.foco">
   <header class="secao-cab revela">
     <span class="secao-num mono">02</span>
-    <h2>Foco atual</h2>
+    <h2 data-t="f.tit">Foco atual</h2>
     <span class="secao-linha"></span>
   </header>
 
-  <p class="foco-intro revela">Construindo uma base sólida em <strong>Redes, Linux, Segurança da Informação</strong> e inglês técnico — com estudos, questões e laboratórios práticos.</p>
+  <p class="foco-intro revela" data-t="f.intro">Construindo uma base sólida em <strong>Redes, Linux, Segurança da Informação</strong> e inglês técnico, com estudos, questões e laboratórios práticos.</p>
 
   <div class="foco-grade">
     <article class="cartao area revela">
       <div class="area-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.5 16.3M12 11.5l5.5 4.8"/></svg></div>
-      <h3>Redes de Computadores</h3>
-      <ul class="tags"><li>Modelo OSI</li><li>TCP/IP</li><li>IPv4</li><li>Subnetting</li><li>VLANs</li><li>Roteamento</li><li>DHCP</li><li>DNS</li><li>NAT</li></ul>
+      <h3 data-t="f.a1">Redes de Computadores</h3>
+      <ul class="tags"><li data-t="f.osi">Modelo OSI</li><li>TCP/IP</li><li>IPv4</li><li>Subnetting</li><li>VLANs</li><li data-t="f.rot">Roteamento</li><li>DHCP</li><li>DNS</li><li>NAT</li></ul>
       <span class="area-n mono">/01</span>
     </article>
     <article class="cartao area revela">
       <div class="area-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.4"/></svg></div>
-      <h3>Cibersegurança</h3>
-      <ul class="tags"><li>Fundamentos de segurança</li><li>Blue Team</li><li>Análise de tráfego</li><li>Monitoramento</li></ul>
+      <h3 data-t="f.a2">Cibersegurança</h3>
+      <ul class="tags"><li data-t="f.fund">Fundamentos de segurança</li><li>Blue Team</li><li data-t="f.trafego">Análise de tráfego</li><li data-t="f.monit">Monitoramento</li></ul>
       <span class="area-n mono">/02</span>
     </article>
     <article class="cartao area revela">
       <div class="area-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></div>
-      <h3>Ferramentas</h3>
+      <h3 data-t="f.a3">Ferramentas</h3>
       <ul class="tags"><li>Cisco Packet Tracer</li><li>Git</li><li>GitHub</li><li>TryHackMe</li></ul>
       <span class="area-n mono">/03</span>
     </article>
     <article class="cartao area revela">
       <div class="area-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/></svg></div>
-      <h3>Sistemas Operacionais</h3>
-      <ul class="tags"><li>Linux <em>em breve</em></li><li>Terminal</li><li>Administração básica</li></ul>
+      <h3 data-t="f.a4">Sistemas Operacionais</h3>
+      <ul class="tags"><li data-t="f.linux">Linux <em>em breve</em></li><li>Terminal</li><li data-t="f.adm">Administração básica</li></ul>
       <span class="area-n mono">/04</span>
     </article>
   </div>
 </section>
 
 <!-- ===== 03 FORMAÇÃO ===== -->
-<section class="secao" id="formacao" data-nome="Formação">
+<section class="secao" id="formacao" data-nome="Formação" data-t-nome="nav.formacao">
   <header class="secao-cab revela">
     <span class="secao-num mono">03</span>
-    <h2>Formação</h2>
+    <h2 data-t="e.tit">Formação</h2>
     <span class="secao-linha"></span>
   </header>
 
   <div class="formacao-grade">
     <ol class="linha-tempo revela">
       <li class="lt-item atual">
-        <span class="lt-data mono">Ago/2026 — Ago/2030</span>
-        <h3>Bacharelado em Sistemas de Informação</h3>
-        <p>SENAC Nações Unidas</p>
-        <span class="selo">Em andamento</span>
+        <span class="lt-data mono" data-t="e.d1">Ago/2026 a Ago/2030</span>
+        <h3 data-t="e.bach">Bacharelado em Sistemas de Informação</h3>
+        <p>Senac Nações Unidas</p>
+        <span class="selo" data-t="e.andamento">Em andamento</span>
       </li>
       <li class="lt-item">
-        <span class="lt-data mono">Concluído · Dez/2025</span>
-        <h3>Ensino Médio Técnico em Tecnologia da Informação</h3>
-        <p>SENAC Nações Unidas</p>
+        <span class="lt-data mono" data-t="e.d2">Concluído · Dez/2025</span>
+        <h3 data-t="e.tec">Ensino Médio Técnico em Tecnologia da Informação</h3>
+        <p>Senac Nações Unidas</p>
       </li>
     </ol>
 
     <div class="formacao-lado">
-      <p class="mono sub-tit revela">// certificados</p>
-      <div class="cartao cert revela">
-        <span class="cert-ico mono" aria-hidden="true">✓</span>
-        <span class="cert-txt"><b>Networking Devices and Initial Configuration</b><small>Cisco Networking Academy · ago/2026</small></span>
+      <p class="mono sub-tit revela" data-t="e.cursos">// cursos e certificados</p>
+      <div class="cartao cert cert-andamento revela">
+        <span class="cert-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#FBBC05" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#EA4335" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#34A853" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#4285F4" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span>
+        <span class="cert-txt"><b data-t="e.google">Certificado Profissional de Segurança Cibernética do Google</b><small>Google · Coursera</small></span>
+        <span class="selo" data-t="e.andamento2">Em andamento</span>
       </div>
       <div class="cartao cert revela">
-        <span class="cert-ico mono" aria-hidden="true">✓</span>
-        <span class="cert-txt"><b>Networking Basics</b><small>Cisco Networking Academy · ago/2026</small></span>
+        <span class="cert-logo" aria-hidden="true"><svg viewBox="0 0 38 22"><g fill="#049FD9"><rect x="1" y="8" width="2.4" height="6" rx="1.2"/><rect x="5" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="9" y="2.5" width="2.4" height="17" rx="1.2"/><rect x="13" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="17" y="8" width="2.4" height="6" rx="1.2"/><rect x="22" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="26" y="2.5" width="2.4" height="17" rx="1.2"/><rect x="30" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="34" y="8" width="2.4" height="6" rx="1.2"/></g></svg></span>
+        <span class="cert-txt"><b>Networking Devices and Initial Configuration</b><small>Cisco Networking Academy · <span data-t="e.ago">ago/2026</span></small></span>
       </div>
       <div class="cartao cert revela">
-        <span class="cert-ico mono" aria-hidden="true">✓</span>
-        <span class="cert-txt"><b>Introduction to Cybersecurity</b><small>Cisco Networking Academy · jul/2026</small></span>
+        <span class="cert-logo" aria-hidden="true"><svg viewBox="0 0 38 22"><g fill="#049FD9"><rect x="1" y="8" width="2.4" height="6" rx="1.2"/><rect x="5" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="9" y="2.5" width="2.4" height="17" rx="1.2"/><rect x="13" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="17" y="8" width="2.4" height="6" rx="1.2"/><rect x="22" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="26" y="2.5" width="2.4" height="17" rx="1.2"/><rect x="30" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="34" y="8" width="2.4" height="6" rx="1.2"/></g></svg></span>
+        <span class="cert-txt"><b>Networking Basics</b><small>Cisco Networking Academy · <span data-t="e.ago2">ago/2026</span></small></span>
+      </div>
+      <div class="cartao cert revela">
+        <span class="cert-logo" aria-hidden="true"><svg viewBox="0 0 38 22"><g fill="#049FD9"><rect x="1" y="8" width="2.4" height="6" rx="1.2"/><rect x="5" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="9" y="2.5" width="2.4" height="17" rx="1.2"/><rect x="13" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="17" y="8" width="2.4" height="6" rx="1.2"/><rect x="22" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="26" y="2.5" width="2.4" height="17" rx="1.2"/><rect x="30" y="5.5" width="2.4" height="11" rx="1.2"/><rect x="34" y="8" width="2.4" height="6" rx="1.2"/></g></svg></span>
+        <span class="cert-txt"><b>Introduction to Cybersecurity</b><small>Cisco Networking Academy · <span data-t="e.jul">jul/2026</span></small></span>
       </div>
 
-      <p class="mono sub-tit revela">// idiomas</p>
+      <p class="mono sub-tit revela" data-t="e.idiomas">// idiomas</p>
       <div class="cartao idiomas revela">
         <div class="idioma">
-          <div class="idioma-cab"><b>Português</b><span class="mono">Nativo</span></div>
+          <div class="idioma-cab"><b data-t="e.pt">Português</b><span class="mono" data-t="e.nativo">Nativo</span></div>
           <div class="barra"><i style="--v:100%"></i></div>
         </div>
         <div class="idioma">
-          <div class="idioma-cab"><b>Inglês</b><span class="mono">A2 → C1 · em progresso</span></div>
-          <div class="barra"><i style="--v:34%"></i><span class="barra-meta" style="--m:83%" title="Meta: C1"></span></div>
-          <small>Fluency Academy + estudo independente diário</small>
+          <div class="idioma-cab"><b data-t="e.en">Inglês</b><span class="mono" data-t="e.nivel">A2 → C1 · em progresso</span></div>
+          <div class="barra"><i style="--v:34%"></i><span class="barra-meta" style="--m:83%"></span></div>
+          <small data-t="e.fluency">Curso na Fluency Academy + estudo independente diário</small>
         </div>
       </div>
     </div>
@@ -211,10 +220,10 @@
 </section>
 
 <!-- ===== 04 PROJETO ===== -->
-<section class="secao" id="projeto" data-nome="Projeto">
+<section class="secao" id="projeto" data-nome="Projeto" data-t-nome="nav.projeto">
   <header class="secao-cab revela">
     <span class="secao-num mono">04</span>
-    <h2>Projeto em destaque</h2>
+    <h2 data-t="p.tit">Projeto em destaque</h2>
     <span class="secao-linha"></span>
   </header>
 
@@ -235,33 +244,33 @@
       </svg>
     </div>
     <div class="projeto-info">
-      <span class="mono projeto-tipo">Lab de infraestrutura · Cisco Packet Tracer</span>
+      <span class="mono projeto-tipo" data-t="p.tipo">Lab de infraestrutura · Cisco Packet Tracer</span>
       <h3>TechStart Network Lab</h3>
-      <p>Simulação da rede corporativa de uma empresa fictícia, com os departamentos segmentados, o endereçamento IP organizado e a comunicação entre setores funcionando.</p>
+      <p data-t="p.desc">Simulação da rede corporativa de uma empresa fictícia, com os departamentos segmentados, o endereçamento IP organizado e a comunicação entre setores funcionando.</p>
       <ul class="tags"><li>VLANs</li><li>Trunk</li><li>VLSM</li><li>Router-on-a-Stick</li><li>DHCP</li></ul>
-      <a class="btn btn-acento projeto-btn magnetico" href="https://github.com/pablogsantoscontato-ops/TechStart-Network-Lab" target="_blank" rel="noopener"><span>Ver projeto no GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a class="btn btn-acento projeto-btn magnetico" href="https://github.com/pablogsantoscontato-ops/TechStart-Network-Lab" target="_blank" rel="noopener"><span data-t="p.btn">Ver projeto no GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
   </article>
-  <p class="em-breve mono revela">Novos laboratórios e projetos serão adicionados conforme minha evolução.</p>
+  <p class="em-breve mono revela" data-t="p.breve">Novos laboratórios e projetos serão adicionados conforme minha evolução.</p>
 </section>
 
 <!-- ===== 05 CONTATO ===== -->
-<section class="secao contato" id="contato" data-nome="Contato">
+<section class="secao contato" id="contato" data-nome="Contato" data-t-nome="nav.contato">
   <header class="secao-cab revela">
     <span class="secao-num mono">05</span>
-    <h2>Contato</h2>
+    <h2 data-t="c.tit">Contato</h2>
     <span class="secao-linha"></span>
   </header>
 
   <div class="contato-grade">
     <div class="contato-chamada revela">
-      <h3 class="contato-titulo">Vamos<br>conversar<span class="acento interrog">?</span></h3>
-      <p>Estou em busca do meu primeiro estágio em TI. Se tiver uma oportunidade ou quiser trocar uma ideia sobre redes e segurança, me chame — respondo rápido.</p>
+      <h3 class="contato-titulo" data-t="c.titulo">Vamos<br>conversar<span class="acento interrog">?</span></h3>
+      <p data-t="c.texto">Estou em busca do meu primeiro estágio em TI. Se tiver uma oportunidade ou quiser trocar uma ideia sobre redes e segurança, é só me chamar. Respondo rápido.</p>
       <div class="email-linha">
         <a class="email magnetico" href="mailto:pablogsantos.contato@gmail.com">pablogsantos.contato@gmail.com</a>
-        <button class="copiar" type="button" data-copiar="pablogsantos.contato@gmail.com" aria-label="Copiar e-mail">
+        <button class="copiar" type="button" data-copiar="pablogsantos.contato@gmail.com" data-t-aria="c.copiarAria" aria-label="Copiar e-mail">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
-          <span>Copiar</span>
+          <span data-t="c.copiar">Copiar</span>
         </button>
       </div>
     </div>
@@ -285,7 +294,7 @@
     </ul>
   </div>
 
-  <p class="extras mono revela">Também em
+  <p class="extras mono revela"><span data-t="c.tambem">Também em</span>
     <a href="https://tryhackme.com/p/pablosecurity77" target="_blank" rel="noopener">TryHackMe ↗</a>
     <a href="https://www.credly.com/users/pablo-goncalves-santos/badges/credly" target="_blank" rel="noopener">Credly ↗</a>
   </p>
@@ -295,13 +304,14 @@
 
 <footer class="rodape">
   <span class="mono">© <span id="ano">2026</span> Pablo Gonçalves Santos</span>
-  <a class="mono" href="#inicio">Voltar ao topo ↑</a>
-  <p class="rodape-ia mono">Site desenvolvido com auxílio da Inteligência Artificial</p>
+  <a class="mono" href="#inicio" data-t="r.topo">Voltar ao topo ↑</a>
+  <p class="rodape-ia mono" data-t="r.ia">Site desenvolvido com auxílio da Inteligência Artificial</p>
 </footer>
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="js/cena.js?v=5" defer></script>
-<script src="js/main.js?v=5" defer></script>
+<script src="js/i18n.js?v=6" defer></script>
+<script src="js/cena.js?v=6" defer></script>
+<script src="js/main.js?v=6" defer></script>
 </body>
 </html>

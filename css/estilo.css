@@ -401,3 +401,20 @@ a,button{-webkit-tap-highlight-color:rgba(56,182,255,.18);touch-action:manipulat
 }
 .rodape-ia{flex-basis:100%;margin:6px 0 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:var(--texto-2)}
 @media (max-width:1024px){.grao{display:none}}
+
+/* ===== seletor de idioma ===== */
+.lingua{display:inline-flex;padding:3px;border:1px solid var(--borda-2);border-radius:999px;background:rgba(13,19,29,.6);flex:none}
+.lingua button{min-width:38px;height:30px;padding:0 10px;border-radius:999px;font:600 11px/1 var(--f-mono);letter-spacing:.12em;color:var(--texto-3);transition:color .25s,background .25s}
+.lingua button:hover{color:var(--texto)}
+.lingua button.ativo{background:var(--acento);color:#04101c}
+@media (max-width:860px){
+  .lingua{margin-left:auto}
+  .hamb{margin-left:10px}
+}
+
+/* ===== logos dos cursos/certificados ===== */
+.cert-logo{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:11px;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.cert-logo svg{width:26px;height:auto}
+.cert-andamento{border-color:rgba(56,182,255,.28)}
+.cert .selo{margin:0;flex:none}
+@media (max-width:640px){.cert-andamento{flex-wrap:wrap;row-gap:10px}.cert-andamento .cert-txt{flex-basis:calc(100% - 60px)}.cert-andamento .selo{margin-left:58px}}
