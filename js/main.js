@@ -43,6 +43,25 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gaveta.hidden) abrirMenu(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 860 && !gaveta.hidden) abrirMenu(false); });
 
+  /* ---------- modo claro / escuro ---------- */
+  var temaBtn = $('.tema-btn');
+  var metaCor = $('meta[name="theme-color"]');
+  function marcarTema() {
+    var claro = doc.getAttribute('data-tema') === 'claro';
+    if (temaBtn) temaBtn.setAttribute('aria-pressed', claro ? 'true' : 'false');
+    if (metaCor) metaCor.setAttribute('content', claro ? '#f3f6fb' : '#05080d');
+  }
+  marcarTema();
+  if (temaBtn) temaBtn.addEventListener('click', function () {
+    var claro = doc.getAttribute('data-tema') !== 'claro';
+    doc.classList.add('trocando-tema');
+    if (claro) doc.setAttribute('data-tema', 'claro'); else doc.removeAttribute('data-tema');
+    try { localStorage.setItem('portfolio-tema', claro ? 'claro' : 'escuro'); } catch (e) { /* ignora */ }
+    marcarTema();
+    document.dispatchEvent(new CustomEvent('tema', { detail: claro ? 'claro' : 'escuro' }));
+    setTimeout(function () { doc.classList.remove('trocando-tema'); }, 450);
+  });
+
   /* ---------- seção ativa (menu + trilho) ---------- */
   var secoes = $$('main > section');
   var linksMenu = $$('.menu a');

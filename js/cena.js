@@ -10,11 +10,23 @@
   var ctx = canvas.getContext('2d');
   var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var AZUL = '56,182,255', CIANO = '150,224,255', AMEACA = '255,78,100', OK = '61,220,151';
+  // paletas: escuro (original) e claro (tons mais fortes para aparecer no fundo claro)
+  var PALETAS = {
+    escuro: { AZUL: '56,182,255', CIANO: '150,224,255', AMEACA: '255,78,100', OK: '61,220,151', ESTRELA: '200,225,255', PULSO: '#eaf8ff', TIRO: '#ffd5db' },
+    claro:  { AZUL: '10,120,209', CIANO: '8,98,180', AMEACA: '214,40,66', OK: '17,144,90', ESTRELA: '40,80,140', PULSO: '#0a5fae', TIRO: '#ffffff' }
+  };
+  var AZUL, CIANO, AMEACA, OK, ESTRELA, PULSO, TIRO;
+  function usarPaleta() {
+    var P = PALETAS[document.documentElement.getAttribute('data-tema') === 'claro' ? 'claro' : 'escuro'];
+    AZUL = P.AZUL; CIANO = P.CIANO; AMEACA = P.AMEACA; OK = P.OK; ESTRELA = P.ESTRELA; PULSO = P.PULSO; TIRO = P.TIRO;
+    halo = null;
+  }
+  document.addEventListener('tema', usarPaleta);
   var W = 0, H = 0, DPR = 1, cx = 0, cy = 0, R = 0;
   var mx = 0, my = 0, smx = 0, smy = 0;
   var ry = 0, rx = 0;
   var SHELL = 1.08, halo = null;
+  usarPaleta();
 
   /* ---------- rede neural: camadas ---------- */
   var CAMADAS = [5, 8, 11, 8, 5];
@@ -111,7 +123,7 @@
 
     for (var i = 0; i < estrelas.length; i++) {
       var e = estrelas[i];
-      ctx.fillStyle = cor('200,225,255', (0.15 + 0.3 * (0.5 + 0.5 * Math.sin(tt * 1.2 + e.f))) * e.z);
+      ctx.fillStyle = cor(ESTRELA, (0.15 + 0.3 * (0.5 + 0.5 * Math.sin(tt * 1.2 + e.f))) * e.z);
       ctx.fillRect(e.x - smx * 16 * e.z, e.y - smy * 10 * e.z, e.r, e.r);
     }
 
@@ -165,7 +177,7 @@
       ctx.strokeStyle = cor(CIANO, 0.7); ctx.lineWidth = 1.4;
       var bx = P1[0] + (P2[0] - P1[0]) * Math.max(0, sg.s - 0.25), by = P1[1] + (P2[1] - P1[1]) * Math.max(0, sg.s - 0.25);
       ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(px, py); ctx.stroke();
-      ctx.fillStyle = '#eaf8ff'; ctx.beginPath(); ctx.arc(px, py, 1.6, 0, 6.283); ctx.fill();
+      ctx.fillStyle = PULSO; ctx.beginPath(); ctx.arc(px, py, 1.6, 0, 6.283); ctx.fill();
     }
     // neurônios (de trás para frente)
     var ordem = ORDEM.sort(function (a, b) { return NP[a][2] - NP[b][2]; });
@@ -195,7 +207,7 @@
         gr.addColorStop(0, cor(AMEACA, 0)); gr.addColorStop(1, cor(AMEACA, 0.95));
         ctx.strokeStyle = gr; ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.moveTo(cau[0], cau[1]); ctx.lineTo(cab[0], cab[1]); ctx.stroke();
-        ctx.save(); ctx.shadowColor = cor(AMEACA, 1); ctx.shadowBlur = 14; ctx.fillStyle = '#ffd5db';
+        ctx.save(); ctx.shadowColor = cor(AMEACA, 1); ctx.shadowBlur = 14; ctx.fillStyle = TIRO;
         ctx.beginPath(); ctx.arc(cab[0], cab[1], 2.6, 0, 6.283); ctx.fill(); ctx.restore();
       } else {
         if (!at2.bateu) { at2.bateu = true; impactos.push({ d: [d2[0] * 1, d2[1], d2[2]], t: agora }); }

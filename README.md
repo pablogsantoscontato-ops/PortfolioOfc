@@ -8,6 +8,7 @@ Site pessoal de apresentação: estudante de Sistemas de Informação com foco e
 - Tema escuro, tema azul de segurança, animação 3D em canvas no topo e efeitos de hover
 - Responsivo para computador, tablet e celular
 - Disponível em português e inglês (botão PT / EN)
+- Modo escuro (padrão) e modo claro, no botão ao lado do idioma; o site lembra a escolha
 - HTML, CSS e JavaScript puros, sem dependências externas (fontes incluídas no repositório)
 - Desenvolvido com auxílio de Inteligência Artificial
 

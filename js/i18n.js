@@ -57,7 +57,7 @@
     'r.ia': 'Site developed with the help of Artificial Intelligence',
 
     // rótulos lidos por leitores de tela (data-t-aria)
-    'a.secoes': 'Sections', 'a.abrirMenu': 'Open menu', 'a.menu': 'Menu', 'a.trilho': 'Section navigation'
+    'a.tema': 'Light mode', 'a.secoes': 'Sections', 'a.abrirMenu': 'Open menu', 'a.menu': 'Menu', 'a.trilho': 'Section navigation'
   };
 
   // textos usados pelo JavaScript (não estão no HTML)
