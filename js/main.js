@@ -30,10 +30,11 @@
     corpo.classList.toggle('trava', abrir);
     if (abrir) {
       gaveta.hidden = false;
+      gaveta.style.display = '';
       requestAnimationFrame(function () { gaveta.classList.add('aberta'); });
     } else {
       gaveta.classList.remove('aberta');
-      setTimeout(function () { if (!gaveta.classList.contains('aberta')) gaveta.hidden = true; }, 350);
+      setTimeout(function () { if (!gaveta.classList.contains('aberta')) { gaveta.hidden = true; gaveta.style.display = 'none'; } }, 350);
     }
   }
   hamb.addEventListener('click', function () { abrirMenu(hamb.getAttribute('aria-expanded') !== 'true'); });
