@@ -52,6 +52,19 @@
     var link = m.querySelector('a');
     if (sec && link) { link.setAttribute('data-nome', sec.getAttribute('data-nome')); link.setAttribute('aria-label', 'Ir para ' + sec.getAttribute('data-nome')); }
   });
+  // no celular/tablet não há hover: ao tocar num traço, mostra o nome da seção
+  var avisoTrilho = $('#trilho-aviso'), tTrilho;
+  marcas.forEach(function (m) {
+    var link = m.querySelector('a');
+    if (!link) return;
+    link.addEventListener('click', function () {
+      if (window.innerWidth >= 1440 || !avisoTrilho) return;
+      avisoTrilho.textContent = link.getAttribute('data-nome');
+      avisoTrilho.classList.add('mostra');
+      clearTimeout(tTrilho);
+      tTrilho = setTimeout(function () { avisoTrilho.classList.remove('mostra'); }, 1300);
+    });
+  });
   function secaoAtual() {
     var meio = window.innerHeight * 0.38;
     var atual = secoes[0];

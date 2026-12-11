@@ -14,7 +14,7 @@
   var W = 0, H = 0, DPR = 1, cx = 0, cy = 0, R = 0;
   var mx = 0, my = 0, smx = 0, smy = 0;
   var ry = 0, rx = 0;
-  var SHELL = 1.08;
+  var SHELL = 1.08, halo = null;
 
   /* ---------- rede neural: camadas ---------- */
   var CAMADAS = [5, 8, 11, 8, 5];
@@ -42,11 +42,15 @@
   function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); }
 
   /* ---------- escudo (pontos de Fibonacci) ---------- */
-  var NS = 520, ESC = [];
+  var toque = window.matchMedia('(hover: none)').matches || window.innerWidth < 760;
+  var NS = toque ? 300 : 520, ESC = [];
   for (var i = 0; i < NS; i++) {
     var yy = 1 - (i / (NS - 1)) * 2, rr = Math.sqrt(1 - yy * yy), th = ouro * i;
     ESC.push([Math.cos(th) * rr * SHELL, yy * SHELL, Math.sin(th) * rr * SHELL]);
   }
+
+  var BUF_ESC = new Array(NS), BUF_NP = new Array(NEU.length), ORDEM = NEU.map(function (_, i) { return i; });
+  var qualidade = 1;
 
   /* ---------- sinais e ataques ---------- */
   var sinais = [], ataques = [], impactos = [];
@@ -77,7 +81,7 @@
 
   function ajustar() {
     var b = canvas.getBoundingClientRect();
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, toque ? 1.5 : 2) * qualidade;
     W = b.width; H = b.height;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -85,6 +89,7 @@
     else if (W > 640) { cx = W * 0.62; cy = H * 0.29; R = Math.min(W * 0.24, H * 0.17); }
     else { cx = W * 0.58; cy = H * 0.25; R = Math.min(W * 0.34, H * 0.16); }
     criarEstrelas();
+    halo = null;
   }
 
   function girar(p) {
@@ -111,14 +116,13 @@
     }
 
     // halo
-    var g = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 1.7);
-    g.addColorStop(0, cor(AZUL, 0.14)); g.addColorStop(0.5, cor(AZUL, 0.045)); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.7, 0, 6.283); ctx.fill();
+    if (!halo) { halo = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 1.7); halo.addColorStop(0, cor(AZUL, 0.14)); halo.addColorStop(0.5, cor(AZUL, 0.045)); halo.addColorStop(1, 'rgba(0,0,0,0)'); }
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.7, 0, 6.283); ctx.fill();
 
     /* --- escudo: pontos (com brilho nos impactos) --- */
     var hits = impactos.filter(function (h) { return agora - h.t < 900; });
     impactos = hits;
-    var escRot = ESC.map(girar);
+    var escRot = BUF_ESC; for (var bi = 0; bi < NS; bi++) escRot[bi] = girar(ESC[bi]);
     for (var k = 0; k < NS; k++) {
       var q = escRot[k], pr = proj(q), fr = (q[2] / SHELL + 1) / 2;
       var a = q[2] < 0 ? 0.05 + 0.1 * fr : 0.16 + 0.42 * fr, brilho = 0;
@@ -137,7 +141,7 @@
     ctx.beginPath(); ctx.arc(cx, cy, R * SHELL * 1.0, 0, 6.283); ctx.stroke();
 
     /* --- rede neural --- */
-    var NP = NEU.map(function (n) { return proj(girar(n.p)); });
+    var NP = BUF_NP; for (var ni = 0; ni < NEU.length; ni++) NP[ni] = proj(girar(NEU[ni].p));
     ctx.lineWidth = 0.8;
     for (var s = 0; s < SIN.length; s++) {
       var A = NP[SIN[s][0]], B = NP[SIN[s][1]];
@@ -164,7 +168,7 @@
       ctx.fillStyle = '#eaf8ff'; ctx.beginPath(); ctx.arc(px, py, 1.6, 0, 6.283); ctx.fill();
     }
     // neurônios (de trás para frente)
-    var ordem = NEU.map(function (_, i) { return i; }).sort(function (a, b) { return NP[a][2] - NP[b][2]; });
+    var ordem = ORDEM.sort(function (a, b) { return NP[a][2] - NP[b][2]; });
     for (var o = 0; o < ordem.length; o++) {
       var n = NEU[ordem[o]], p = NP[ordem[o]];
       n.act *= 0.94;
@@ -230,10 +234,20 @@
 
   /* ---------- laço ---------- */
   var visivel = true, rodando = false;
+  var ultimo = 0, lentos = 0, medidos = 0;
   function laco(ms) {
     if (!visivel || document.hidden) { rodando = false; return; }
-    desenhar(ms);
     requestAnimationFrame(laco);
+    if (ms - ultimo < 15) return; // telas de 120/144 Hz: não desenha mais que ~60 vezes por segundo
+    var t0 = performance.now();
+    desenhar(ms);
+    ultimo = ms;
+    // aparelho lento? reduz a resolução do canvas uma vez
+    if (qualidade === 1 && medidos < 120) {
+      medidos++;
+      if (performance.now() - t0 > 12) lentos++;
+      if (medidos === 120 && lentos > 40) { qualidade = 0.7; ajustar(); }
+    }
   }
   function iniciar() {
     if (reduzido) { desenhar(5000); return; }
