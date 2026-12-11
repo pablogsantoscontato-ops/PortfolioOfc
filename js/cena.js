@@ -1,5 +1,7 @@
-/* Cena do topo: poliedro em wireframe girando, núcleo topográfico pulsante,
-   órbitas com brilho e campo de estrelas. Reage ao mouse/toque. Canvas 2D puro. */
+/* Cena do topo: globo de rede em pontos, no estilo "mapa de ameaças" de um SOC.
+   Conexões em arco viajam entre os nós; algumas são ameaças (vermelho) que
+   são bloqueadas ao chegar (escudo azul). Uma faixa de varredura percorre o globo.
+   Canvas 2D puro, sem bibliotecas. */
 (function () {
   'use strict';
 
@@ -8,224 +10,237 @@
   var ctx = canvas.getContext('2d');
   var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var LIMA = [217, 242, 58];
-  var W = 0, H = 0, DPR = 1;
-  var cx = 0, cy = 0, R = 0;
+  var AZUL = '56,182,255', CIANO = '140,220,255', AMEACA = '255,84,104', OK = '61,220,151';
+  var W = 0, H = 0, DPR = 1, cx = 0, cy = 0, R = 0;
+  var mx = 0, my = 0, smx = 0, smy = 0;
 
-  // mouse normalizado (-1..1), suavizado
-  var mx = 0, my = 0, smx = 0, smy = 0, pressao = 0, alvoPressao = 0;
-
-  /* ---------- geometria: icosaedro subdividido uma vez ---------- */
-  var t = (1 + Math.sqrt(5)) / 2;
-  var V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]];
-  var F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
-  function norm(p) { var l = Math.hypot(p[0], p[1], p[2]); return [p[0] / l, p[1] / l, p[2] / l]; }
-  V = V.map(norm);
-  var cacheMeio = {};
-  function meio(a, b) {
-    var k = a < b ? a + '_' + b : b + '_' + a;
-    if (cacheMeio[k] != null) return cacheMeio[k];
-    var p = norm([(V[a][0] + V[b][0]) / 2, (V[a][1] + V[b][1]) / 2, (V[a][2] + V[b][2]) / 2]);
-    V.push(p);
-    return (cacheMeio[k] = V.length - 1);
+  /* ---------- pontos do globo (esfera de Fibonacci) ---------- */
+  var N = 900, PTS = [];
+  var ouro = Math.PI * (3 - Math.sqrt(5));
+  for (var i = 0; i < N; i++) {
+    var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = ouro * i;
+    PTS.push([Math.cos(th) * r, y, Math.sin(th) * r]);
   }
-  var F2 = [];
-  F.forEach(function (f) {
-    var a = meio(f[0], f[1]), b = meio(f[1], f[2]), c = meio(f[2], f[0]);
-    F2.push([f[0], a, c], [f[1], b, a], [f[2], c, b], [a, b, c]);
-  });
-  // irregularidade fixa para parecer "orgânico" como uma malha de rede
-  var jitter = V.map(function (_, i) { return 1 + (Math.sin(i * 12.9898) * 43758.5453 % 1) * 0.08; });
-  var arestas = {};
-  F2.forEach(function (f) {
-    [[f[0], f[1]], [f[1], f[2]], [f[2], f[0]]].forEach(function (e) {
-      var k = e[0] < e[1] ? e[0] + '_' + e[1] : e[1] + '_' + e[0];
-      arestas[k] = e;
-    });
-  });
-  var E = Object.keys(arestas).map(function (k) { return arestas[k]; });
+  // nós "servidores" — alguns pontos fixos que recebem as conexões
+  var NOS = [];
+  for (var k = 0; k < 14; k++) NOS.push(PTS[(k * 151 + 37) % N]);
+
+  /* ---------- conexões ---------- */
+  var arcos = [];
+  function novoArco(agora) {
+    var a = (Math.random() * NOS.length) | 0, b = (Math.random() * NOS.length) | 0;
+    if (a === b) b = (b + 3) % NOS.length;
+    arcos.push({ a: NOS[a], b: NOS[b], ini: agora, dur: 1600 + Math.random() * 1400, ameaca: Math.random() < 0.28 });
+  }
+
+  // ponto no arco (slerp + elevação)
+  function noArco(A, B, s, alt) {
+    var dot = A[0] * B[0] + A[1] * B[1] + A[2] * B[2];
+    var om = Math.acos(Math.max(-1, Math.min(1, dot)));
+    var so = Math.sin(om) || 1;
+    var k1 = Math.sin((1 - s) * om) / so, k2 = Math.sin(s * om) / so;
+    var h = 1 + alt * Math.sin(Math.PI * s);
+    return [(A[0] * k1 + B[0] * k2) * h, (A[1] * k1 + B[1] * k2) * h, (A[2] * k1 + B[2] * k2) * h];
+  }
 
   /* ---------- estrelas ---------- */
   var estrelas = [];
   function criarEstrelas() {
-    var n = Math.round(Math.min(160, (W * H) / 9000));
+    var n = Math.round(Math.min(120, (W * H) / 12000));
     estrelas = [];
-    for (var i = 0; i < n; i++) {
-      estrelas.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.1 + 0.2, z: Math.random() * 0.8 + 0.2, f: Math.random() * Math.PI * 2 });
-    }
+    for (var i = 0; i < n; i++) estrelas.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() + 0.2, z: Math.random() * 0.8 + 0.2, f: Math.random() * 6.28 });
   }
 
-  /* ---------- pacotes que correm nas arestas ---------- */
-  var pacotes = [];
-  for (var p = 0; p < 7; p++) pacotes.push({ e: (Math.random() * E.length) | 0, s: Math.random(), v: 0.004 + Math.random() * 0.006 });
-
   function ajustar() {
-    var r = canvas.getBoundingClientRect();
+    var b = canvas.getBoundingClientRect();
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = r.width; H = r.height;
-    canvas.width = Math.round(W * DPR);
-    canvas.height = Math.round(H * DPR);
+    W = b.width; H = b.height;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (W >= 1025) { cx = W * 0.72; cy = H * 0.5; R = Math.min(W * 0.26, H * 0.4); }
-    else if (W > 640) { cx = W * 0.64; cy = H * 0.3; R = Math.min(W * 0.3, H * 0.22); }
-    else { cx = W * 0.62; cy = H * 0.27; R = Math.min(W * 0.48, H * 0.22); }
+    if (W >= 1025) { cx = W * 0.73; cy = H * 0.5; R = Math.min(W * 0.17, H * 0.29); }
+    else if (W > 640) { cx = W * 0.64; cy = H * 0.29; R = Math.min(W * 0.25, H * 0.18); }
+    else { cx = W * 0.6; cy = H * 0.25; R = Math.min(W * 0.36, H * 0.17); }
     criarEstrelas();
   }
 
-  function rot(p, ax, ay, az) {
-    var x = p[0], y = p[1], z = p[2], c, s, t1;
-    c = Math.cos(ay); s = Math.sin(ay); t1 = x * c + z * s; z = -x * s + z * c; x = t1;
-    c = Math.cos(ax); s = Math.sin(ax); t1 = y * c - z * s; z = y * s + z * c; y = t1;
-    c = Math.cos(az); s = Math.sin(az); t1 = x * c - y * s; y = x * s + y * c; x = t1;
-    return [x, y, z];
+  // rotação: Y (giro) e depois X (inclinação)
+  var ry = 0, rx = 0;
+  function girar(p) {
+    var c = Math.cos(ry), s = Math.sin(ry);
+    var x = p[0] * c + p[2] * s, z = -p[0] * s + p[2] * c, y = p[1];
+    c = Math.cos(rx); s = Math.sin(rx);
+    return [x, y * c - z * s, y * s + z * c];
   }
-  function proj(p, raio, ox, oy) {
-    var f = 3.2 / (3.2 - p[2]);
-    return [ox + p[0] * raio * f, oy + p[1] * raio * f, p[2], f];
+  function proj(p) {
+    var f = 3.4 / (3.4 - p[2]);
+    return [cx + p[0] * R * f, cy + p[1] * R * f, p[2], f];
   }
-  function rgba(a) { return 'rgba(' + LIMA[0] + ',' + LIMA[1] + ',' + LIMA[2] + ',' + a + ')'; }
+  function cor(c, a) { return 'rgba(' + c + ',' + a + ')'; }
 
-  // ruído suave por soma de senos
-  function ondas(th, tt, k) {
-    return Math.sin(3 * th + tt * 0.7 + k * 0.45) * 0.5 + Math.sin(5 * th - tt * 0.9 + k * 0.8) * 0.28 + Math.sin(2 * th + tt * 0.35 - k * 0.3) * 0.42 + Math.sin(7 * th + tt * 1.3 + k) * 0.12;
-  }
-
-  /* ---------- desenho ---------- */
-  function desenhar(ms) {
-    var tt = ms / 1000;
+  function desenhar(agora) {
+    var tt = agora / 1000;
     smx += (mx - smx) * 0.05; smy += (my - smy) * 0.05;
-    pressao += (alvoPressao - pressao) * 0.06;
+    ry = tt * 0.14 + smx * 0.6;
+    rx = -0.38 + smy * 0.25;
 
     ctx.clearRect(0, 0, W, H);
 
-    // brilho de fundo
-    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2.4);
-    g.addColorStop(0, rgba(0.09)); g.addColorStop(0.5, rgba(0.025)); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    // estrelas com paralaxe
+    // estrelas
     for (var i = 0; i < estrelas.length; i++) {
       var e = estrelas[i];
-      var a = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(tt * 1.3 + e.f));
-      ctx.fillStyle = 'rgba(235,240,220,' + (a * e.z) + ')';
-      ctx.fillRect(e.x - smx * 18 * e.z, e.y - smy * 12 * e.z, e.r, e.r);
+      ctx.fillStyle = 'rgba(200,225,255,' + (0.15 + 0.3 * (0.5 + 0.5 * Math.sin(tt * 1.2 + e.f))) * e.z + ')';
+      ctx.fillRect(e.x - smx * 16 * e.z, e.y - smy * 10 * e.z, e.r, e.r);
     }
 
-    var ax = tt * 0.11 + smy * 0.5, ay = tt * 0.16 + smx * 0.7, az = 0.25;
-    var ox = cx + smx * 14, oy = cy + smy * 10;
+    // halo / atmosfera
+    var g = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 1.6);
+    g.addColorStop(0, cor(AZUL, 0.16)); g.addColorStop(0.45, cor(AZUL, 0.05)); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.6, 0, 6.283); ctx.fill();
+    // corpo do globo
+    var gc = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R * 1.05);
+    gc.addColorStop(0, 'rgba(36,96,168,0.5)'); gc.addColorStop(0.65, 'rgba(10,30,60,0.75)'); gc.addColorStop(1, 'rgba(6,16,32,0.9)');
+    ctx.fillStyle = gc; ctx.beginPath(); ctx.arc(cx, cy, R * 1.003, 0, 6.283); ctx.fill();
+    // borda iluminada
+    ctx.strokeStyle = cor(CIANO, 0.35); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.005, 0, 6.283); ctx.stroke();
 
-    // órbita grande atrás (meia elipse traseira)
-    orbita(ox, oy, R * 1.55, R * 0.5, -0.5 + smx * 0.08, tt * 0.25, true);
+    // órbita de trás
+    orbita(tt, true);
 
-    // ----- núcleo topográfico -----
-    var bx = ox + R * 0.32, by = oy + R * 0.18, br = R * 0.62 * (1 + pressao * 0.08);
-    ctx.save();
-    var camadas = 11;
-    // preenchimento
-    var gb = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.35, br * 0.1, bx, by, br * 1.2);
-    gb.addColorStop(0, 'rgba(236,250,120,0.95)'); gb.addColorStop(0.55, 'rgba(200,222,40,0.9)'); gb.addColorStop(1, 'rgba(120,138,18,0.85)');
-    caminhoBlob(bx, by, br, tt, 0, 0.13 + pressao * 0.08);
-    ctx.shadowColor = rgba(0.55); ctx.shadowBlur = 40;
-    ctx.fillStyle = gb; ctx.fill();
-    ctx.shadowBlur = 0;
-    // curvas de nível
-    ctx.clip();
-    ctx.lineWidth = 1.1;
-    for (var k = 1; k < camadas; k++) {
-      var s = 1 - k / camadas;
-      var deslx = Math.sin(tt * 0.4 + k) * br * 0.06 + br * 0.12 * (1 - s);
-      var desly = Math.cos(tt * 0.3 + k * 0.7) * br * 0.05 + br * 0.08 * (1 - s);
-      caminhoBlob(bx + deslx, by + desly, br * s * 1.02, tt * 1.1, k, 0.16 + pressao * 0.1);
-      ctx.strokeStyle = 'rgba(70,84,8,' + (0.28 + 0.3 * (1 - s)) + ')';
-      ctx.stroke();
-    }
-    ctx.restore();
+    // latitudes e meridianos discretos
+    ctx.lineWidth = 0.7;
+    for (var la = -2; la <= 2; la++) linhaEsfera(function (u) { var phi = la * 0.5; return [Math.cos(u) * Math.cos(phi), Math.sin(phi), Math.sin(u) * Math.cos(phi)]; }, 0.24);
+    for (var lo = 0; lo < 6; lo++) linhaEsfera(function (u) { var l = lo * Math.PI / 6; return [Math.cos(u) * Math.cos(l), Math.sin(u), Math.cos(u) * Math.sin(l)]; }, 0.14);
 
-    // ----- poliedro wireframe -----
-    var raio = R * (1 + pressao * 0.06);
-    var P = new Array(V.length);
-    for (var v = 0; v < V.length; v++) {
-      var q = V[v], j = jitter[v];
-      P[v] = proj(rot([q[0] * j, q[1] * j, q[2] * j], ax, ay, az), raio, ox, oy);
-    }
-    ctx.lineWidth = 0.8;
-    for (var n = 0; n < E.length; n++) {
-      var A = P[E[n][0]], B = P[E[n][1]];
-      var prof = (A[2] + B[2]) / 2; // -1 (fundo) .. 1 (frente)
-      ctx.strokeStyle = rgba(0.12 + 0.42 * (prof + 1) / 2);
-      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
-    }
-    // vértices
-    for (var w = 0; w < P.length; w++) {
-      var pt = P[w];
-      if (pt[2] < -0.2) continue;
-      ctx.fillStyle = rgba(0.35 + 0.5 * (pt[2] + 1) / 2);
-      ctx.beginPath(); ctx.arc(pt[0], pt[1], 1.3 * pt[3], 0, 6.283); ctx.fill();
-    }
-    // pacotes de dados
-    for (var m = 0; m < pacotes.length; m++) {
-      var pk = pacotes[m];
-      pk.s += reduzido ? 0 : pk.v;
-      if (pk.s >= 1) { pk.s = 0; pk.e = (Math.random() * E.length) | 0; }
-      var A2 = P[E[pk.e][0]], B2 = P[E[pk.e][1]];
-      var px = A2[0] + (B2[0] - A2[0]) * pk.s, py = A2[1] + (B2[1] - A2[1]) * pk.s;
-      ctx.save(); ctx.shadowColor = rgba(1); ctx.shadowBlur = 12;
-      ctx.fillStyle = '#fbffe6'; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, 6.283); ctx.fill(); ctx.restore();
+    // faixa de varredura
+    var scanY = Math.sin(tt * 0.55) * 0.95;
+    linhaEsfera(function (u) { var rr = Math.sqrt(1 - scanY * scanY); return [Math.cos(u) * rr, scanY, Math.sin(u) * rr]; }, 0.55, CIANO, 1.3);
+
+    // pontos
+    for (var p = 0; p < N; p++) {
+      var q = girar(PTS[p]);
+      var pr = proj(q);
+      var frente = (q[2] + 1) / 2;
+      var perto = Math.max(0, 1 - Math.abs(PTS[p][1] - scanY) * 9);
+      var a = q[2] < 0 ? 0.06 + 0.12 * frente : 0.3 + 0.65 * frente;
+      a += perto * 0.6;
+      ctx.fillStyle = perto > 0.2 ? cor(CIANO, Math.min(1, a)) : cor(AZUL, a);
+      var tam = (q[2] < 0 ? 1 : 1.9) * pr[3] + perto * 1.4;
+      ctx.fillRect(pr[0] - tam / 2, pr[1] - tam / 2, tam, tam);
     }
 
-    // órbita grande (meia elipse frontal) + órbita fina
-    orbita(ox, oy, R * 1.55, R * 0.5, -0.5 + smx * 0.08, tt * 0.25, false);
-    ctx.save();
-    ctx.strokeStyle = rgba(0.22); ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.ellipse(ox - R * 0.15, oy, R * 1.25, R * 1.32, 0.15 + smy * 0.05, 0, 6.283); ctx.stroke();
-    ctx.restore();
+    // nós
+    for (var n = 0; n < NOS.length; n++) {
+      var qn = girar(NOS[n]);
+      if (qn[2] < -0.1) continue;
+      var pn = proj(qn);
+      var pul = 0.5 + 0.5 * Math.sin(tt * 2 + n);
+      ctx.strokeStyle = cor(AZUL, 0.35 * pul);
+      ctx.beginPath(); ctx.arc(pn[0], pn[1], 4 + pul * 5, 0, 6.283); ctx.stroke();
+      ctx.fillStyle = '#e6f6ff';
+      ctx.beginPath(); ctx.arc(pn[0], pn[1], 1.9, 0, 6.283); ctx.fill();
+    }
+
+    // arcos de conexão
+    if (!reduzido && (arcos.length < 7) && Math.random() < 0.05) novoArco(agora);
+    for (var j = arcos.length - 1; j >= 0; j--) {
+      var ar = arcos[j];
+      var t0 = (agora - ar.ini) / ar.dur;
+      if (t0 > 1.6) { arcos.splice(j, 1); continue; }
+      var c0 = ar.ameaca ? AMEACA : CIANO;
+      var cab = Math.min(1, t0), cauda = Math.max(0, Math.min(1, t0 - 0.45));
+      var segs = 36, ant = null;
+      ctx.lineWidth = 1.7;
+      for (var sgm = 0; sgm <= segs; sgm++) {
+        var s = cauda + (cab - cauda) * (sgm / segs);
+        var pt = girar(noArco(ar.a, ar.b, s, 0.2));
+        var pp = proj(pt);
+        if (ant) {
+          var vis = pt[2] > -0.15 ? 1 : 0.25;
+          ctx.strokeStyle = cor(c0, (0.15 + 0.75 * (sgm / segs)) * vis * (t0 > 1 ? Math.max(0, 1.6 - t0) / 0.6 : 1));
+          ctx.beginPath(); ctx.moveTo(ant[0], ant[1]); ctx.lineTo(pp[0], pp[1]); ctx.stroke();
+        }
+        ant = pp;
+      }
+      // cabeça do pacote
+      if (t0 < 1 && ant) {
+        ctx.save(); ctx.shadowColor = cor(c0, 1); ctx.shadowBlur = 14;
+        ctx.fillStyle = ar.ameaca ? '#ffd3d9' : '#eaf8ff';
+        ctx.beginPath(); ctx.arc(ant[0], ant[1], 2.4, 0, 6.283); ctx.fill(); ctx.restore();
+      }
+      // chegada: ameaça bloqueada (escudo) ou conexão ok
+      if (t0 >= 1) {
+        var qb = girar(ar.b);
+        if (qb[2] > -0.1) {
+          var pb = proj(qb), k2 = (t0 - 1) / 0.6;
+          ctx.strokeStyle = cor(ar.ameaca ? AZUL : OK, 0.9 * (1 - k2));
+          ctx.lineWidth = ar.ameaca ? 2 : 1.2;
+          ctx.beginPath(); ctx.arc(pb[0], pb[1], 4 + k2 * (ar.ameaca ? 22 : 12), 0, 6.283); ctx.stroke();
+          if (ar.ameaca) escudo(pb[0], pb[1] - 4 - k2 * 6, 1 - k2);
+        }
+      }
+    }
+
+    // órbita da frente
+    orbita(tt, false);
   }
 
-  // contorno orgânico fechado
-  function caminhoBlob(x, y, r, tt, k, amp) {
-    ctx.beginPath();
-    var passos = 90;
+  // desenha uma curva sobre a esfera, mais forte na frente
+  function linhaEsfera(fn, alfa, c, lw) {
+    var passos = 64, ant = null, antZ = 0;
+    if (lw) ctx.lineWidth = lw;
     for (var i = 0; i <= passos; i++) {
-      var th = (i / passos) * Math.PI * 2;
-      var rr = r * (1 + amp * ondas(th, tt, k));
-      var px = x + Math.cos(th) * rr, py = y + Math.sin(th) * rr;
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      var q = girar(fn((i / passos) * Math.PI * 2));
+      var p = proj(q);
+      if (ant) {
+        var z = (q[2] + antZ) / 2;
+        ctx.strokeStyle = cor(c || AZUL, z < 0 ? alfa * 0.25 : alfa * (0.4 + 0.6 * z));
+        ctx.beginPath(); ctx.moveTo(ant[0], ant[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      }
+      ant = p; antZ = q[2];
     }
-    ctx.closePath();
+    ctx.lineWidth = 0.7;
   }
 
-  // elipse brilhante dividida em metade de trás e da frente (efeito 3D)
-  function orbita(x, y, rx, ry, inc, fase, tras) {
+  function escudo(x, y, a) {
     ctx.save();
-    ctx.translate(x, y); ctx.rotate(inc);
-    var ini = tras ? Math.PI : 0, fim = tras ? Math.PI * 2 : Math.PI;
-    ctx.lineWidth = tras ? 1 : 2;
-    ctx.strokeStyle = tras ? 'rgba(236,244,210,0.18)' : 'rgba(244,250,226,0.85)';
-    if (!tras) { ctx.shadowColor = rgba(0.9); ctx.shadowBlur = 16; }
-    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, ini, fim); ctx.stroke();
-    // satélite
-    var ang = (fase % (Math.PI * 2));
-    var naFrente = Math.sin(ang) > 0;
-    if (naFrente !== tras) {
-      ctx.shadowColor = rgba(1); ctx.shadowBlur = 18; ctx.fillStyle = '#fbffe6';
-      ctx.beginPath(); ctx.arc(Math.cos(ang) * rx, Math.sin(ang) * ry, tras ? 2 : 3.2, 0, 6.283); ctx.fill();
+    ctx.translate(x, y); ctx.scale(0.9, 0.9);
+    ctx.strokeStyle = cor(CIANO, a); ctx.fillStyle = cor(AZUL, a * 0.25); ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(0, -9); ctx.lineTo(7, -6); ctx.lineTo(7, 0); ctx.quadraticCurveTo(7, 6, 0, 9); ctx.quadraticCurveTo(-7, 6, -7, 0); ctx.lineTo(-7, -6); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  // órbita inclinada, dentro de um raio contido (não invade o texto)
+  function orbita(tt, tras) {
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(-0.42 + smx * 0.05);
+    var rx2 = R * 1.28, ry2 = R * 0.34;
+    ctx.lineWidth = tras ? 1 : 1.6;
+    ctx.strokeStyle = tras ? cor(CIANO, 0.16) : cor(CIANO, 0.75);
+    if (!tras) { ctx.shadowColor = cor(AZUL, 0.9); ctx.shadowBlur = 12; }
+    ctx.beginPath(); ctx.ellipse(0, 0, rx2, ry2, 0, tras ? Math.PI : 0, tras ? Math.PI * 2 : Math.PI); ctx.stroke();
+    var ang = (tt * 0.5) % (Math.PI * 2);
+    if ((Math.sin(ang) > 0) !== tras) {
+      ctx.shadowColor = cor(AZUL, 1); ctx.shadowBlur = 16; ctx.fillStyle = '#eaf8ff';
+      ctx.beginPath(); ctx.arc(Math.cos(ang) * rx2, Math.sin(ang) * ry2, tras ? 1.8 : 3, 0, 6.283); ctx.fill();
     }
     ctx.restore();
   }
 
   /* ---------- laço ---------- */
-  var visivel = true, rodando = false, raf = 0;
+  var visivel = true, rodando = false;
   function laco(ms) {
-    raf = 0;
     if (!visivel || document.hidden) { rodando = false; return; }
     desenhar(ms);
-    raf = requestAnimationFrame(laco);
+    requestAnimationFrame(laco);
   }
   function iniciar() {
-    if (reduzido) { desenhar(4000); return; }
+    if (reduzido) { desenhar(5000); return; }
     if (rodando) return;
     rodando = true;
-    raf = requestAnimationFrame(laco);
+    requestAnimationFrame(laco);
   }
 
   ajustar();
@@ -234,27 +249,16 @@
   var tRes;
   window.addEventListener('resize', function () {
     clearTimeout(tRes);
-    tRes = setTimeout(function () { ajustar(); if (reduzido) desenhar(4000); }, 120);
+    tRes = setTimeout(function () { ajustar(); if (reduzido) desenhar(5000); }, 120);
   });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) iniciar(); });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) {
-      visivel = en[0].isIntersecting;
-      if (visivel) iniciar();
-    }).observe(canvas);
+    new IntersectionObserver(function (en) { visivel = en[0].isIntersecting; if (visivel) iniciar(); }).observe(canvas);
   }
-
-  // interação: mouse move a cena; aproximar do núcleo faz ele "respirar"
   window.addEventListener('pointermove', function (e) {
-    if (!W) return;
     mx = (e.clientX / window.innerWidth) * 2 - 1;
     my = (e.clientY / window.innerHeight) * 2 - 1;
-    var r = canvas.getBoundingClientRect();
-    var d = Math.hypot(e.clientX - r.left - cx, e.clientY - r.top - cy);
-    alvoPressao = Math.max(0, 1 - d / (R * 1.6));
   }, { passive: true });
-  canvas.parentElement.addEventListener('pointerleave', function () { alvoPressao = 0; });
-  // em telas de toque, o giroscópio não é necessário: a rolagem dá um leve movimento
   window.addEventListener('scroll', function () {
     if (window.matchMedia('(hover: none)').matches) my = Math.min(1, window.scrollY / (H || 1)) * 0.8;
   }, { passive: true });

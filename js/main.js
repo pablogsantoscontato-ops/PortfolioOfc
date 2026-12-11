@@ -147,26 +147,6 @@
 
   if (!mouseFino || reduzido) return; // efeitos abaixo só para mouse
 
-  /* ---------- cursor ---------- */
-  var cursor = $('.cursor');
-  var cx = -100, cy = -100, rx = -100, ry = -100;
-  window.addEventListener('mousemove', function (e) {
-    cx = e.clientX; cy = e.clientY;
-    cursor.classList.add('ativo');
-  }, { passive: true });
-  document.addEventListener('mouseleave', function () { cursor.classList.remove('ativo'); });
-  window.addEventListener('mousedown', function () { cursor.classList.add('clique'); });
-  window.addEventListener('mouseup', function () { cursor.classList.remove('clique'); });
-  (function seguir() {
-    rx += (cx - rx) * 0.2; ry += (cy - ry) * 0.2;
-    cursor.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-    requestAnimationFrame(seguir);
-  })();
-  document.addEventListener('mouseover', function (e) {
-    var t = e.target.closest && e.target.closest('a, button, .tags li');
-    cursor.classList.toggle('sobre', !!t);
-  });
-
   /* ---------- holofote nos cartões ---------- */
   $$('.cartao').forEach(function (c) {
     c.addEventListener('pointermove', function (e) {
