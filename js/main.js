@@ -46,6 +46,11 @@
   var linksMenu = $$('.menu a');
   var marcas = $$('.trilho li');
   var rotulo = $('#trilho-rotulo');
+  marcas.forEach(function (m) {
+    var sec = document.getElementById(m.getAttribute('data-alvo'));
+    var link = m.querySelector('a');
+    if (sec && link) { link.setAttribute('data-nome', sec.getAttribute('data-nome')); link.setAttribute('aria-label', 'Ir para ' + sec.getAttribute('data-nome')); }
+  });
   function secaoAtual() {
     var meio = window.innerHeight * 0.38;
     var atual = secoes[0];

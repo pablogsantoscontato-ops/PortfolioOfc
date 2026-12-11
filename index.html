@@ -45,11 +45,11 @@
 </div>
 
 <!-- trilho lateral de seções -->
-<aside class="trilho" aria-hidden="true">
+<aside class="trilho" aria-label="Navegação lateral">
   <span class="trilho-rotulo" id="trilho-rotulo">Início</span>
   <ol>
-    <li data-alvo="inicio"></li><li data-alvo="sobre"></li><li data-alvo="foco"></li>
-    <li data-alvo="formacao"></li><li data-alvo="projeto"></li><li data-alvo="contato"></li>
+    <li data-alvo="inicio"><a href="#inicio" aria-label="Ir para inicio"></a></li><li data-alvo="sobre"><a href="#sobre" aria-label="Ir para sobre"></a></li><li data-alvo="foco"><a href="#foco" aria-label="Ir para foco"></a></li>
+    <li data-alvo="formacao"><a href="#formacao" aria-label="Ir para formacao"></a></li><li data-alvo="projeto"><a href="#projeto" aria-label="Ir para projeto"></a></li><li data-alvo="contato"><a href="#contato" aria-label="Ir para contato"></a></li>
   </ol>
 </aside>
 
@@ -69,7 +69,7 @@
     <p class="hero-digita mono" aria-live="polite"><span class="prompt">&gt;</span> <span id="digita">Blue Team em formação</span><span class="caret">_</span></p>
     <p class="hero-texto">Estudante de <strong>Sistemas de Informação</strong> construindo uma base sólida em Redes, Linux e Cibersegurança — com foco em <strong>Segurança Defensiva</strong> e operações de SOC.</p>
     <div class="hero-acoes">
-      <a class="btn btn-acento magnetico" href="#projeto"><span>Ver projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-acento magnetico" href="#projeto"><span>Ver projetos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-linha magnetico" href="#contato"><span>Falar comigo</span></a>
     </div>
   </div>
@@ -180,21 +180,18 @@
 
     <div class="formacao-lado">
       <p class="mono sub-tit revela">// certificados</p>
-      <a class="cartao cert revela" href="https://www.credly.com/users/pablo-goncalves-santos/badges/credly" target="_blank" rel="noopener">
+      <div class="cartao cert revela">
         <span class="cert-ico mono" aria-hidden="true">✓</span>
         <span class="cert-txt"><b>Networking Devices and Initial Configuration</b><small>Cisco Networking Academy · ago/2026</small></span>
-        <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-      <a class="cartao cert revela" href="https://www.credly.com/users/pablo-goncalves-santos/badges/credly" target="_blank" rel="noopener">
+      </div>
+      <div class="cartao cert revela">
         <span class="cert-ico mono" aria-hidden="true">✓</span>
         <span class="cert-txt"><b>Networking Basics</b><small>Cisco Networking Academy · ago/2026</small></span>
-        <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-      <a class="cartao cert revela" href="https://www.credly.com/users/pablo-goncalves-santos/badges/credly" target="_blank" rel="noopener">
+      </div>
+      <div class="cartao cert revela">
         <span class="cert-ico mono" aria-hidden="true">✓</span>
         <span class="cert-txt"><b>Introduction to Cybersecurity</b><small>Cisco Networking Academy · jul/2026</small></span>
-        <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
+      </div>
 
       <p class="mono sub-tit revela">// idiomas</p>
       <div class="cartao idiomas revela">
@@ -220,7 +217,7 @@
     <span class="secao-linha"></span>
   </header>
 
-  <a class="cartao projeto revela" href="https://github.com/pablogsantoscontato-ops/TechStart-Network-Lab" target="_blank" rel="noopener">
+  <article class="cartao projeto revela">
     <div class="projeto-visual" aria-hidden="true">
       <svg viewBox="0 0 400 260" class="topologia">
         <g class="lig">
@@ -241,15 +238,9 @@
       <h3>TechStart Network Lab</h3>
       <p>Simulação da rede corporativa de uma empresa fictícia, com os departamentos segmentados, o endereçamento IP organizado e a comunicação entre setores funcionando.</p>
       <ul class="tags"><li>VLANs</li><li>Trunk</li><li>VLSM</li><li>Router-on-a-Stick</li><li>DHCP</li></ul>
-      <span class="projeto-link mono">Ver no GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      <a class="btn btn-acento projeto-btn magnetico" href="https://github.com/pablogsantoscontato-ops/TechStart-Network-Lab" target="_blank" rel="noopener"><span>Ver projeto no GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
-  </a>
-
-  <a class="cartao estudo revela" href="https://github.com/pablogsantoscontato-ops/road-to-cybersecurity" target="_blank" rel="noopener">
-    <span class="mono estudo-tag">Estudos</span>
-    <span class="estudo-txt"><b>Road to Cybersecurity</b><small>Meu caderno público de estudos sobre Redes, Infraestrutura e Cibersegurança.</small></span>
-    <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-  </a>
+  </article>
   <p class="em-breve mono revela">Novos laboratórios e projetos serão adicionados conforme minha evolução.</p>
 </section>
 

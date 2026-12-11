@@ -106,10 +106,15 @@ strong{color:var(--texto);font-weight:600}
 /* ===== trilho lateral ===== */
 .trilho{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:40;display:flex;align-items:center;gap:14px;pointer-events:none}
 .trilho-rotulo{font:600 11px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--texto);writing-mode:vertical-rl;transform:rotate(180deg);transition:opacity .3s}
-.trilho ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.trilho li{width:12px;height:1px;background:var(--texto-3);transition:width .5s var(--ease),background .3s}
-.trilho li.ativo{width:30px;background:var(--acento)}
-.trilho li.passou{background:var(--texto-2)}
+.trilho ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;pointer-events:auto}
+.trilho li a{display:flex;align-items:center;width:44px;height:13px;cursor:pointer}
+.trilho li a::before{content:"";width:12px;height:1px;background:var(--texto-3);transition:width .5s var(--ease),background .3s,height .3s}
+.trilho li a:hover::before{width:24px;height:2px;background:var(--texto)}
+.trilho li.ativo a::before{width:30px;background:var(--acento)}
+.trilho li.passou a::before{background:var(--texto-2)}
+.trilho li a::after{content:attr(data-nome);position:absolute;left:58px;padding:5px 9px;border-radius:4px;background:var(--superficie-2);border:1px solid var(--borda-2);
+  font:500 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--texto);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
+.trilho li a:hover::after{opacity:1;transform:none}
 @media (max-width:1439px){.trilho{display:none}}
 
 /* ===== hero ===== */
@@ -262,16 +267,7 @@ a:hover>.seta,a:hover .seta{transform:translate(3px,-3px);color:var(--acento)}
 .projeto-tipo{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
 .projeto-info h3{margin:14px 0 14px;font:700 clamp(28px,3.4vw,44px)/1.02 var(--f-titulo);letter-spacing:-.04em}
 .projeto-info p{margin:0 0 24px;color:var(--texto-2)}
-.projeto-link{margin-top:auto;padding-top:28px;display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--texto)}
-.projeto-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
-.projeto:hover .projeto-link{color:var(--acento)}
-.projeto:hover .projeto-link svg{transform:translate(4px,-4px)}
-.estudo{display:flex;align-items:center;gap:20px;margin-top:16px;padding:20px 24px}
-.estudo-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--borda-2);border-radius:4px;color:var(--texto-2);flex:none}
-.estudo-txt{flex:1;display:flex;flex-direction:column;min-width:0}
-.estudo-txt b{font:600 18px/1.3 var(--f-titulo);letter-spacing:-.01em}
-.estudo-txt small{font-size:14px;color:var(--texto-2)}
-.em-breve{margin:22px 0 0;font-size:12px;color:var(--texto-3);letter-spacing:.04em}
+.projeto:hover .projeto:hover .em-breve{margin:22px 0 0;font-size:12px;color:var(--texto-3);letter-spacing:.04em}
 .em-breve::before{content:"› ";color:var(--acento)}
 
 /* ===== contato ===== */
@@ -342,9 +338,7 @@ a:hover>.seta,a:hover .seta{transform:translate(3px,-3px);color:var(--acento)}
   .secao-cab{gap:12px}
   .area{padding:24px 22px}
   .area-n{top:24px;right:22px}
-  .estudo{flex-wrap:wrap;gap:12px}
-  .estudo .seta{display:none}
-  .rodape{justify-content:center;text-align:center}
+      .rodape{justify-content:center;text-align:center}
   .rodape{flex-direction:column;gap:8px}
   .rolar{display:none}
 }
@@ -371,3 +365,11 @@ a:hover>.seta,a:hover .seta{transform:translate(3px,-3px);color:var(--acento)}
 .secao-num::before{content:"[ "}
 .secao-num::after{content:" ]"}
 .secao-num{border:0;padding:0;color:var(--acento)}
+.projeto-btn{margin-top:auto;height:46px}
+.projeto-btn:hover svg{transform:translate(3px,-3px)}
+.projeto{cursor:default}
+.cert:hover{transform:none}
+.cert{cursor:default}
+
+/* a gaveta fechada não pode cobrir a página */
+.gaveta[hidden]{display:none!important}
