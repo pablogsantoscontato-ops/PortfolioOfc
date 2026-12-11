@@ -34,7 +34,7 @@
     'e.nivel': 'A2 → C1 · in progress', 'e.fluency': 'Fluency Academy course and independent study',
 
     'p.tit': 'Projects', 'p.tipo': 'Infrastructure lab · Cisco Packet Tracer',
-    'p.desc': 'Corporate network for a fictional company, with segmented departments and communication between teams.',
+    'p.desc': 'Corporate network for a fictional company with 4 departments, each on its own VLAN, with routing between them.',
     'p.btn': 'View project on GitHub',
     'p.breve': 'More projects coming soon.',
 
