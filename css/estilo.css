@@ -218,6 +218,7 @@ a:hover>.seta,a:hover .seta{transform:translate(3px,-3px);color:var(--acento)}
 .numeros li{padding:24px 22px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
 .numeros b{font:600 clamp(28px,3vw,38px)/1 var(--f-titulo);letter-spacing:-.03em;color:var(--texto);transition:color .3s}
 .numeros li:hover b{color:var(--acento)}
+.numeros li:only-child{grid-column:1/-1}
 .numeros span{font-size:13.5px;color:var(--texto-2);line-height:1.4;margin-top:14px}
 .rumo{margin-top:clamp(48px,6vw,72px);padding-top:28px;border-top:1px solid var(--borda)}
 .rumo-tit,.sub-tit{margin:0 0 18px;font-size:12px;letter-spacing:.12em;color:var(--texto-3)}
@@ -269,7 +270,6 @@ a:hover>.seta,a:hover .seta{transform:translate(3px,-3px);color:var(--acento)}
 .barra i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--acento-2),var(--acento));box-shadow:0 0 18px rgba(56,182,255,.45);transition:width 1.6s var(--ease) .2s}
 .visto .barra i{width:var(--v)}
 .barra-meta{position:absolute;left:var(--m);top:-5px;width:1px;height:14px;background:var(--texto-2)}
-.barra-meta::after{content:"C1";position:absolute;top:-16px;left:-6px;font:500 10px/1 var(--f-mono);color:var(--texto-3)}
 
 /* ===== projeto ===== */
 .projetos-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}

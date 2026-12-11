@@ -16,8 +16,8 @@
 
     's.tit': 'About me',
     's.dest': 'I want to work in <span class="acento">Defensive Security (Blue Team)</span> as a SOC Analyst.',
-    's.p1': 'I study Information Systems at Senac Nações Unidas and hold an IT technical diploma. I practice with labs in Cisco Packet Tracer and on TryHackMe.',
-    's.n1': 'IT Technical Diploma completed', 's.n2': 'Cisco certificates',
+    's.p1': 'I study Information Systems at Senac Nações Unidas. I practice with labs in Cisco Packet Tracer and on TryHackMe.',
+    's.n2': 'Cisco certificates',
 
     'f.tit': 'Current focus',
     'f.a1': 'Computer Networking', 'f.osi': 'OSI Model', 'f.rot': 'Routing',
@@ -31,7 +31,7 @@
     'e.google': 'Google Cybersecurity Professional Certificate', 'e.andamento2': 'In progress',
     'e.ago': 'Aug 2026', 'e.ago2': 'Aug 2026', 'e.jul': 'Jul 2026',
     'e.idiomas': '// languages', 'e.pt': 'Portuguese', 'e.nativo': 'Native', 'e.en': 'English',
-    'e.nivel': 'A2 → C1 · in progress', 'e.fluency': 'Fluency Academy and independent study',
+    'e.nivel': 'A2 → C1 · in progress', 'e.fluency': 'Fluency Academy course and independent study',
 
     'p.tit': 'Projects', 'p.tipo': 'Infrastructure lab · Cisco Packet Tracer',
     'p.desc': 'Corporate network for a fictional company, with segmented departments and communication between teams.',
