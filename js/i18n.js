@@ -43,7 +43,7 @@
     'e.idiomas': '// languages', 'e.pt': 'Portuguese', 'e.nativo': 'Native', 'e.en': 'English',
     'e.nivel': 'A2 → C1 · in progress', 'e.fluency': 'Fluency Academy course + daily independent study',
 
-    'p.tit': 'Featured project', 'p.tipo': 'Infrastructure lab · Cisco Packet Tracer',
+    'p.tit': 'Project', 'p.tipo': 'Infrastructure lab · Cisco Packet Tracer',
     'p.desc': 'A corporate network simulation for a fictional company, with segmented departments, organized IP addressing and working communication between teams.',
     'p.btn': 'View project on GitHub',
     'p.breve': 'New labs and projects will be added as I keep growing.',
@@ -51,23 +51,26 @@
     'c.tit': 'Contact',
     'c.titulo': 'Let\'s<br>talk<span class="acento interrog">?</span>',
     'c.texto': 'I\'m looking for my first IT internship. If you have an opportunity or want to chat about networking and security, just reach out. I reply quickly.',
-    'c.copiar': 'Copy', 'c.tambem': 'Also on',
+    'c.copiar': 'Copy', 'c.tambem': 'Also on', 'c.email': 'Email', 'c.copiarAria': 'Copy email',
 
     'r.topo': 'Back to top ↑',
-    'r.ia': 'Site developed with the help of Artificial Intelligence'
+    'r.ia': 'Site developed with the help of Artificial Intelligence',
+
+    // rótulos lidos por leitores de tela (data-t-aria)
+    'a.secoes': 'Sections', 'a.abrirMenu': 'Open menu', 'a.menu': 'Menu', 'a.trilho': 'Section navigation'
   };
 
   // textos usados pelo JavaScript (não estão no HTML)
   var JS = {
     pt: {
       frases: ['Blue Team em formação', 'Estudante de TI', 'Aprendendo Redes e Cibersegurança', 'Rumo a Analista SOC', 'Sempre aprendendo'],
-      abrirMenu: 'Abrir menu', fecharMenu: 'Fechar menu', copiado: 'E-mail copiado', copiarAria: 'Copiar e-mail', irPara: 'Ir para ',
+      abrirMenu: 'Abrir menu', fecharMenu: 'Fechar menu', copiado: 'E-mail copiado', irPara: 'Ir para ', negado: 'ACESSO NEGADO',
       titulo: 'Pablo Gonçalves Santos | Redes e Cibersegurança',
       descricao: 'Portfólio de Pablo Gonçalves Santos, estudante de Sistemas de Informação com foco em Redes de Computadores e Cibersegurança (Blue Team / SOC).'
     },
     en: {
       frases: ['Blue Team in training', 'IT Student', 'Learning Networking and Cybersecurity', 'Aiming for SOC Analyst', 'Always learning'],
-      abrirMenu: 'Open menu', fecharMenu: 'Close menu', copiado: 'Email copied', copiarAria: 'Copy email', irPara: 'Go to ',
+      abrirMenu: 'Open menu', fecharMenu: 'Close menu', copiado: 'Email copied', irPara: 'Go to ', negado: 'ACCESS DENIED',
       titulo: 'Pablo Gonçalves Santos | Networking & Cybersecurity',
       descricao: 'Portfolio of Pablo Gonçalves Santos, Information Systems student focused on Computer Networking and Cybersecurity (Blue Team / SOC).'
     }
@@ -76,8 +79,15 @@
   var CHAVE = 'portfolio-idioma';
   var elems = Array.prototype.slice.call(document.querySelectorAll('[data-t]'));
   var nomes = Array.prototype.slice.call(document.querySelectorAll('[data-t-nome]'));
+  var ATRIBS = { aria: 'aria-label', title: 'title', alt: 'alt', placeholder: 'placeholder' };
+  var attrs = [];
+  Object.keys(ATRIBS).forEach(function (k) {
+    document.querySelectorAll('[data-t-' + k + ']').forEach(function (el) {
+      attrs.push({ el: el, attr: ATRIBS[k], chave: el.getAttribute('data-t-' + k), pt: el.getAttribute(ATRIBS[k]) || '' });
+    });
+  });
   var PT = {};
-  elems.forEach(function (el) { PT[el.getAttribute('data-t')] = el.innerHTML; });
+  elems.forEach(function (el) { var k = el.getAttribute('data-t'); if (!(k in PT)) PT[k] = el.innerHTML; });
   nomes.forEach(function (el) { el.setAttribute('data-nome-pt', el.getAttribute('data-nome')); });
 
   function inicial() {
@@ -106,7 +116,7 @@
     document.title = J.titulo;
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', J.descricao);
-    document.querySelectorAll('[data-t-aria="c.copiarAria"]').forEach(function (b) { b.setAttribute('aria-label', J.copiarAria); });
+    attrs.forEach(function (a) { a.el.setAttribute(a.attr, lang === 'en' && EN[a.chave] != null ? EN[a.chave] : a.pt); });
     document.querySelectorAll('.lingua [data-lang]').forEach(function (b) {
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('ativo', on);
@@ -128,4 +138,24 @@
   });
 
   aplicar(inicial(), false);
+
+  // Rede de segurança (só no computador, em localhost): avisa no console e marca
+  // em vermelho qualquer texto que ficou sem tradução. No site publicado não roda.
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    var auditar = function () {
+      var faltando = [];
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) {
+        var n = w.currentNode, el = n.parentElement;
+        if (!/[A-Za-zÀ-ÿ]/.test(n.nodeValue) || !el) continue;
+        if (el.closest('script,style,svg,[data-t],[translate="no"],#digita,#trilho-aviso,#aviso,.trilho a')) continue;
+        faltando.push(n.nodeValue.trim());
+        el.style.outline = '2px dashed red';
+      }
+      if (faltando.length) console.warn('[i18n] texto sem tradução:', faltando);
+      window.I18N.faltando = faltando;
+    };
+    document.addEventListener('idioma', auditar);
+    auditar();
+  }
 })();

@@ -10,3 +10,16 @@ Site pessoal de apresentação: estudante de Sistemas de Informação com foco e
 - Disponível em português e inglês (botão PT / EN)
 - HTML, CSS e JavaScript puros, sem dependências externas (fontes incluídas no repositório)
 - Desenvolvido com auxílio de Inteligência Artificial
+
+## Traduções (PT / EN)
+
+Todo texto novo do `index.html` precisa de versão em inglês:
+
+- texto que muda de idioma: marque com `data-t="chave"` e coloque a chave em inglês no `var EN` de `js/i18n.js`;
+- texto igual nos dois idiomas (nomes, marcas, termos como VLAN ou Cisco): marque com `translate="no"`.
+
+A cada push, o GitHub roda `tools/checar_traducao.py`. **Se faltar alguma tradução, o site não é publicado** e continua na versão anterior; a aba *Actions* mostra a linha exata do que falta. Para conferir antes de enviar:
+
+```
+python tools/checar_traducao.py
+```

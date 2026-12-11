@@ -1,0 +1,51 @@
+# Publica o site no GitHub Pages, mas só se todo o texto tiver versão em inglês.
+# Se faltar alguma tradução, a publicação para, o site continua na versão anterior
+# e a aba "Actions" do repositório mostra exatamente o que falta.
+name: Conferir traduções e publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  traducao:
+    name: Conferir traduções (PT / EN)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/checar_traducao.py
+
+  publicar:
+    name: Publicar no GitHub Pages
+    needs: traducao
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Separar só os arquivos do site
+        run: |
+          mkdir _site
+          cp -r index.html .nojekyll assets css js _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

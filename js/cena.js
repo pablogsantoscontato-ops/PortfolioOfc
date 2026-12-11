@@ -207,7 +207,7 @@
         escudo(ph[0], ph[1], 1 - f2);
         ctx.font = '600 10px "JetBrains Mono", monospace';
         ctx.fillStyle = cor(AMEACA, 0.9 * (1 - f2));
-        ctx.fillText('ACESSO NEGADO', ph[0] + 14, ph[1] - 12 - f2 * 8);
+        ctx.fillText((window.I18N && window.I18N.t('negado')) || 'ACESSO NEGADO', ph[0] + 14, ph[1] - 12 - f2 * 8);
       }
     }
 
