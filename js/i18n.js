@@ -6,7 +6,7 @@
 
   var EN = {
     'pular': 'Skip to content',
-    'nav.inicio': 'Home', 'nav.sobre': 'About', 'nav.foco': 'Focus', 'nav.formacao': 'Education', 'nav.projeto': 'Project', 'nav.contato': 'Contact',
+    'nav.inicio': 'Home', 'nav.sobre': 'About', 'nav.foco': 'Focus', 'nav.formacao': 'Education', 'nav.projeto': 'Projects', 'nav.contato': 'Contact',
 
     'h.status': 'Open to internship opportunities',
     'h.texto': '<strong>Information Systems</strong> student building a solid foundation in Networking, Linux and Cybersecurity, focused on <strong>Defensive Security</strong> and SOC operations.',
@@ -43,7 +43,7 @@
     'e.idiomas': '// languages', 'e.pt': 'Portuguese', 'e.nativo': 'Native', 'e.en': 'English',
     'e.nivel': 'A2 → C1 · in progress', 'e.fluency': 'Fluency Academy course + daily independent study',
 
-    'p.tit': 'Project', 'p.tipo': 'Infrastructure lab · Cisco Packet Tracer',
+    'p.tit': 'Projects', 'p.tipo': 'Infrastructure lab · Cisco Packet Tracer',
     'p.desc': 'A corporate network simulation for a fictional company, with segmented departments, organized IP addressing and working communication between teams.',
     'p.btn': 'View project on GitHub',
     'p.breve': 'New labs and projects will be added as I keep growing.',
