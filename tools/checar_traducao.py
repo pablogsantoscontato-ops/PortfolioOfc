@@ -1,4 +1,4 @@
-"""Confere se TODO texto do site tem versão em inglês.
+"""Confere se TODO texto do site tem versão em inglês e se não há travessões.
 
 Regra: cada texto visível do index.html precisa estar
   - dentro de um elemento com data-t="chave" (e a chave existir em js/i18n.js), ou
@@ -104,12 +104,18 @@ for item in ('titulo', 'descricao'):
     if JS.count(item + ':') < 2:
         problemas.append(f'js/i18n.js: falta "{item}" em português ou em inglês')
 
+# travessões (— e –) deixam o texto com cara de gerado por IA: não entram no site
+for nome, conteudo in (('index.html', HTML), ('js/i18n.js', JS)):
+    for n, linha in enumerate(conteudo.splitlines(), 1):
+        if '\u2014' in linha or '\u2013' in linha:
+            problemas.append(f'{nome} linha {n}: tem travessão (— ou –); reescreva a frase sem ele')
+
 sobrando = sorted(CHAVES_EN - usadas)
 if sobrando:
     print('Aviso: chaves no dicionário EN que o HTML não usa mais:', ', '.join(sobrando))
 
 if problemas:
-    print(f'\n{len(problemas)} texto(s) sem versão em inglês:\n')
+    print(f'\n{len(problemas)} problema(s) encontrado(s):\n')
     for p in problemas:
         print('  -', p)
     print('\nAdicione a tradução em js/i18n.js (var EN) e marque o elemento com data-t="chave".')
