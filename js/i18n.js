@@ -15,7 +15,7 @@
     'h.rolar': 'Scroll',
 
     's.tit': 'About me',
-    's.dest': 'I want to work in <span class="acento">Defensive Security (Blue Team)</span> as a SOC Analyst.',
+    's.dest': 'I want to work in Defensive Security (Blue Team) as a SOC Analyst.',
     's.p1': 'I study Information Systems at Senac Nações Unidas. I practice with labs in Cisco Packet Tracer and on TryHackMe.',
     's.n2': 'Cisco certificates',
 
@@ -27,10 +27,10 @@
     'e.tit': 'Education',
     'e.d1': 'Aug 2026 to Aug 2030', 'e.bach': 'Bachelor\'s in Information Systems', 'e.andamento': 'In progress',
     'e.d2': 'Completed · Dec 2025', 'e.tec': 'Technical High School Diploma in Information Technology',
-    'e.cursos': '// courses & certificates',
+    'e.cursos': 'Courses and certificates',
     'e.google': 'Google Cybersecurity Professional Certificate', 'e.andamento2': 'In progress',
     'e.ago': 'Aug 2026', 'e.ago2': 'Aug 2026', 'e.jul': 'Jul 2026',
-    'e.idiomas': '// languages', 'e.pt': 'Portuguese', 'e.nativo': 'Native', 'e.en': 'English',
+    'e.idiomas': 'Languages', 'e.pt': 'Portuguese', 'e.nativo': 'Native', 'e.en': 'English',
     'e.nivel': 'A2 → C1 · in progress', 'e.fluency': 'Fluency Academy course and independent study',
 
     'p.tit': 'Projects', 'p.tipo': 'Infrastructure lab · Cisco Packet Tracer',
@@ -39,7 +39,7 @@
     'p.breve': 'More projects coming soon.',
 
     'c.tit': 'Contact',
-    'c.titulo': 'Let\'s<br>talk<span class="acento interrog">?</span>',
+    'c.titulo': 'Let\'s talk?',
     'c.texto': 'I\'m looking for my first IT internship. If you have an opportunity, get in touch.',
     'c.copiar': 'Copy', 'c.tambem': 'Also on', 'c.email': 'Email', 'c.copiarAria': 'Copy email',
 

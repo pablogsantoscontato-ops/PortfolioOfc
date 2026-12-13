@@ -12,8 +12,8 @@
 
   // paletas: escuro (original) e claro (tons mais fortes para aparecer no fundo claro)
   var PALETAS = {
-    escuro: { AZUL: '56,182,255', CIANO: '150,224,255', AMEACA: '255,78,100', OK: '61,220,151', ESTRELA: '200,225,255', PULSO: '#eaf8ff', TIRO: '#ffd5db' },
-    claro:  { AZUL: '10,120,209', CIANO: '8,98,180', AMEACA: '214,40,66', OK: '17,144,90', ESTRELA: '40,80,140', PULSO: '#0a5fae', TIRO: '#ffffff' }
+    escuro: { AZUL: '120,180,240', CIANO: '170,215,255', AMEACA: '255,107,107', OK: '95,212,160', ESTRELA: '190,212,240', PULSO: '#eef5ff', TIRO: '#ffe1e1' },
+    claro:  { AZUL: '31,95,191', CIANO: '23,74,150', AMEACA: '200,48,60', OK: '17,128,79', ESTRELA: '60,90,140', PULSO: '#174a96', TIRO: '#ffffff' }
   };
   var AZUL, CIANO, AMEACA, OK, ESTRELA, PULSO, TIRO;
   function usarPaleta() {
