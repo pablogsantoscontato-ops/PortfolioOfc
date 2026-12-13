@@ -327,7 +327,24 @@ Quatro círculos de raio `3` com `<animateMotion>` em loop:
 | Rótulo do trilho | some, troca o texto em `150ms` e volta | `main.js` |
 | Aviso do trilho (toque) | some depois de `1300ms` | `main.js` |
 | Aviso "E-mail copiado" | some depois de `2000ms` | `main.js` |
-| Hover em cards e linhas | só cor, borda e sombra; nada pula ou cresce | CSS 7 |
+| Hover em cards e linhas | só cor, borda e sombra; o card em si não pula nem cresce | CSS 7 |
+
+### Títulos que "planam" (CSS seção 9)
+
+Quando o mouse passa, alguns títulos sobem de leve e voltam devagar ao sair, como se flutuassem.
+
+| Elemento | Gatilho | Deslocamento |
+|---|---|---|
+| Nome no hero (as duas linhas) | mouse sobre o nome | `translateY(-4px)`; a segunda linha começa `.05s` depois |
+| Título de seção (`.secao-cab h2`) | mouse sobre o título | `translateY(-3px)` |
+| "Vamos conversar?" (`.contato-titulo`) | mouse sobre o título | `translateY(-3px)` |
+| Número de "Sobre" (`.numeros b`) | mouse sobre o bloco | `translateY(-3px)` |
+| Títulos da matriz de foco, da linha do tempo e do projeto | mouse sobre a célula, item ou card | `translateY(-3px)` |
+
+- Transição: `transform .55s var(--ease)`, a mesma curva do resto do site. Só `transform` muda, então o texto ao redor não se mexe.
+- Só vale com mouse: `@media (hover:hover) and (pointer:fine)`. Em celular e tablet não existe hover, e o título fica parado.
+- Some com movimento reduzido: a regra fica dentro de `prefers-reduced-motion: no-preference`.
+- Para um título novo planar, acrescente o seletor nas duas listas da regra: a da transição e a do `:hover`. Fique em 3px a 4px; mais que isso deixa de ser sutil.
 
 ---
 
@@ -413,6 +430,7 @@ Com `prefers-reduced-motion: reduce` (CSS seção 9 e JS):
 - `.revela` já aparece pronto.
 - A cena 3D desenha um quadro parado e não anima.
 - O texto não digita; fica a primeira frase.
+- Os títulos não planam no hover.
 
 ---
 

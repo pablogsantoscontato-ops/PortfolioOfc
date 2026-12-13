@@ -421,6 +421,17 @@ html[data-tema="claro"] .tema-btn .lua{opacity:1;transform:none}
   .tema-btn{width:28px}
 }
 
+/* títulos "planam": sobem de leve quando o mouse passa.
+   Só com mouse (em toque não há hover) e só sem movimento reduzido. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero-titulo .linha,.secao-cab h2,.area h3,.lt-item h3,.projeto-info h3,.contato-titulo,.numeros b{
+    transition:transform .55s var(--ease)}
+  .secao-cab h2:hover,.contato-titulo:hover,.numeros li:hover b,
+  .area:hover h3,.lt-item:hover h3,.projeto:hover .projeto-info h3{transform:translateY(-3px)}
+  .hero-titulo:hover .linha{transform:translateY(-4px)}
+  .hero-titulo:hover .linha:nth-child(2){transition-delay:.05s}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
