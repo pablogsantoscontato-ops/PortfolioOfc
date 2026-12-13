@@ -48,7 +48,7 @@
   function marcarTema() {
     var claro = doc.getAttribute('data-tema') === 'claro';
     if (temaBtn) temaBtn.setAttribute('aria-pressed', claro ? 'true' : 'false');
-    if (metaCor) metaCor.setAttribute('content', claro ? '#f4f6f9' : '#0d1828');
+    if (metaCor) metaCor.setAttribute('content', claro ? '#f4f6f9' : '#06090f');
   }
   marcarTema();
   if (temaBtn) temaBtn.addEventListener('click', function () {
