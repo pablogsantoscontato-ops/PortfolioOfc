@@ -1,14 +1,14 @@
-/* Interações da página: menu, rolagem, revelações e efeitos de hover. */
+/* Interações da página: topo, menu mobile, tema, seção ativa, revelações,
+   texto digitando e copiar e-mail. */
 (function () {
   'use strict';
 
   var doc = document.documentElement;
   var corpo = document.body;
   var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var mouseFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var T = function (k, padrao) { return (window.I18N && window.I18N.t(k)) || padrao; };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var T = function (k, padrao) { return (window.I18N && window.I18N.t(k)) || padrao; };
 
   // entrada do hero
   requestAnimationFrame(function () { requestAnimationFrame(function () { corpo.classList.add('pronto'); }); });
@@ -31,11 +31,10 @@
     corpo.classList.toggle('trava', abrir);
     if (abrir) {
       gaveta.hidden = false;
-      gaveta.style.display = '';
       requestAnimationFrame(function () { gaveta.classList.add('aberta'); });
     } else {
       gaveta.classList.remove('aberta');
-      setTimeout(function () { if (!gaveta.classList.contains('aberta')) { gaveta.hidden = true; gaveta.style.display = 'none'; } }, 350);
+      setTimeout(function () { if (!gaveta.classList.contains('aberta')) gaveta.hidden = true; }, 320);
     }
   }
   hamb.addEventListener('click', function () { abrirMenu(hamb.getAttribute('aria-expanded') !== 'true'); });
@@ -49,7 +48,7 @@
   function marcarTema() {
     var claro = doc.getAttribute('data-tema') === 'claro';
     if (temaBtn) temaBtn.setAttribute('aria-pressed', claro ? 'true' : 'false');
-    if (metaCor) metaCor.setAttribute('content', claro ? '#f3f6fb' : '#05080d');
+    if (metaCor) metaCor.setAttribute('content', claro ? '#f4f6f9' : '#0d1828');
   }
   marcarTema();
   if (temaBtn) temaBtn.addEventListener('click', function () {
@@ -133,7 +132,7 @@
         // pequeno atraso em cascata entre irmãos
         var irmaos = $$('.revela', el.parentElement).filter(function (x) { return x.parentElement === el.parentElement; });
         var i = Math.max(0, irmaos.indexOf(el));
-        el.style.transitionDelay = Math.min(i * 70, 280) + 'ms';
+        el.style.transitionDelay = Math.min(i * 60, 180) + 'ms';
         el.classList.add('visto');
         obs.unobserve(el);
       });
@@ -200,52 +199,4 @@
     ta.remove();
     return ok;
   }
-
-  if (!mouseFino || reduzido) return; // efeitos abaixo só para mouse
-
-  /* ---------- holofote nos cartões ---------- */
-  $$('.cartao').forEach(function (c) {
-    c.addEventListener('pointermove', function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
-  /* ---------- botões magnéticos ---------- */
-  $$('.magnetico').forEach(function (b) {
-    var forca = b.classList.contains('email') ? 0.12 : 0.28;
-    b.addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect();
-      var x = e.clientX - (r.left + r.width / 2);
-      var y = e.clientY - (r.top + r.height / 2);
-      b.style.transform = 'translate(' + (x * forca) + 'px,' + (y * forca) + 'px)';
-    });
-    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-  });
-
-  /* ---------- texto embaralhado no menu ---------- */
-  var SIMB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/_<>';
-  $$('[data-scramble]').forEach(function (a) {
-    var original = a.textContent;
-    var rodando = null;
-    document.addEventListener('idioma', function () { if (rodando) { cancelAnimationFrame(rodando); rodando = null; } original = a.textContent; });
-    a.addEventListener('mouseenter', function () {
-      if (rodando) cancelAnimationFrame(rodando);
-      else original = a.textContent;
-      var inicio = performance.now();
-      var dur = 420;
-      (function quadro(agora) {
-        var p = Math.min(1, (agora - inicio) / dur);
-        var fixos = Math.floor(p * original.length);
-        var s = '';
-        for (var i = 0; i < original.length; i++) {
-          s += i < fixos || original[i] === ' ' ? original[i] : SIMB[(Math.random() * SIMB.length) | 0];
-        }
-        a.textContent = s;
-        if (p < 1) rodando = requestAnimationFrame(quadro);
-        else { a.textContent = original; rodando = null; }
-      })(inicio);
-    });
-  });
 })();

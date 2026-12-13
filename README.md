@@ -5,11 +5,11 @@ Site pessoal de apresentação: estudante de Sistemas de Informação com foco e
 **Acesse:** https://pablogsantoscontato-ops.github.io/PortfolioOfc/
 
 - Página única com menu por seções (Sobre, Foco, Formação, Projeto, Contato)
-- Tema escuro, tema azul de segurança, animação 3D em canvas no topo e efeitos de hover
+- Identidade azul-tinta com títulos em Archivo expandida, layout de ficha técnica (título da seção à esquerda, conteúdo à direita) e animação 3D em canvas no topo
 - Responsivo para computador, tablet e celular
 - Disponível em português e inglês (botão PT / EN)
 - Modo escuro (padrão) e modo claro, no botão ao lado do idioma; o site lembra a escolha
-- HTML, CSS e JavaScript puros, sem dependências externas (fontes incluídas no repositório)
+- HTML, CSS e JavaScript puros, sem dependências externas (fontes Archivo, Inter e JetBrains Mono incluídas no repositório)
 - Desenvolvido com auxílio de Inteligência Artificial
 
 ## Traduções (PT / EN)
@@ -25,4 +25,16 @@ A cada push, o GitHub roda `tools/checar_traducao.py`. **Se faltar alguma tradu�
 
 ```
 python tools/checar_traducao.py
+```
+
+## Estrutura
+
+```
+index.html          página única (todo texto marcado para tradução)
+css/estilo.css      variáveis de tema, componentes e seções, em ordem
+js/i18n.js          dicionário EN e troca de idioma
+js/cena.js          animação 3D do topo (canvas)
+js/main.js          menu, tema, seção ativa, revelações, texto digitando, copiar e-mail
+assets/fonts/       fontes locais
+tools/              conferência de traduções usada no deploy
 ```
