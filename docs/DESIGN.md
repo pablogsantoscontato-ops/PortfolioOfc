@@ -230,6 +230,7 @@ Variáveis (seção 1):
 
 - Lista com linhas finas em cima e entre itens (`--linha`), sem caixas.
 - Cada `.cert`: logo em quadrado branco de `40px` (raio `--raio-m`), nome em `600 15.5px` e detalhe em `13.5px` `--texto-2`.
+- O detalhe traz emissor, data e carga horária (`22 h`). O nome é o link `.cert-nome` para verificar o badge no Credly, com seta `↗` em `--texto-3`; no hover o nome fica no acento com sublinhado e a seta sobe na diagonal (regra `a:hover .seta`).
 - O certificado em andamento leva o `.selo`; abaixo de 640px o selo desce para a linha de baixo, alinhado ao texto (`margin-left:56px`).
 
 ### Barras de idioma (seção 7c)
