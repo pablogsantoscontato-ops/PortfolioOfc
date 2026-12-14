@@ -17,6 +17,7 @@
     's.tit': 'About me',
     's.dest': 'I want to work in Defensive Security (Blue Team) as a SOC Analyst.',
     's.p1': 'I study Information Systems at Senac Nações Unidas. I practice with labs in Cisco Packet Tracer and on TryHackMe.',
+    's.p2': 'I am a student focused on building knowledge. I am learning programming with a focus on Python, along with networking and operating systems, and I am looking for an internship in the field.',
     's.n2': 'Cisco certificates',
 
     'f.tit': 'Current focus',
