@@ -292,8 +292,9 @@ html[data-tema="claro"] .tema-btn .lua{opacity:1;transform:none}
 .cert-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .cert-txt b{font-weight:600;font-size:15.5px;line-height:1.35}
 .cert-txt small{font-size:13.5px;color:var(--texto-2)}
-.cert-link{white-space:nowrap;color:var(--texto-2);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
-.cert-link:hover{color:var(--acento);text-decoration-color:currentColor}
+.cert-nome{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.cert-nome:hover{color:var(--acento);text-decoration-color:currentColor}
+.cert-nome .seta{display:inline-block;width:auto;height:auto;font-weight:400;color:var(--texto-3);transition:transform .2s,color .2s}
 
 .idiomas{display:flex;flex-direction:column;gap:22px}
 .idioma-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
